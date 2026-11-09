@@ -52,7 +52,7 @@
       "dependencies": {
         "com.unity.collections": "1.2.4"
       },
-      "hash": "8510f943f11e4a1d758be5d33df724ddf1430f2f"
+      "hash": "e4e8420b51a877c83f021e1a5b677f9e9231e2f8"
     },
     "com.meta.utilities.environment": {
       "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities.environment",

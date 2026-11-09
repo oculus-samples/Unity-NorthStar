@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/27/2026
+### Update
+* Fix the bundled Vulkan pipeline cache on Unity 6: it is now copied to the app's internal cache folder, where Unity 6 reads it, and regenerated with Unity 6000.3.13 for Quest 2 and Quest 3. The first launch's shader warm-up drops from about 13 s to about 1 s.
+* Update Meta Utilities to 1.1.4 (Tools > PSO Cache > Save Vulkan PSO Cache reads the cache from where Unity 6 saves it, from the connected headset of the matching model).
+
 ## 10/26/2026
 ### Update
 * Replace the shader prewarm with Unity 6 GraphicsStateCollection: pipeline states recorded on Quest 2 and Quest 3 are created during the loading screen, which removes most gameplay hitches from shader and pipeline compilation (dialogue starts, scene loads, teleports). See Optimizing Framerate > Shader Compilation for how to record them.

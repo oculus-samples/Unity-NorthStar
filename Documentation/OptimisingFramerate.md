@@ -120,7 +120,28 @@ Each shader compiled at runtime appears as a line like these (Unity 6 format):
 
 ![](./Images//OptimisingFramerate/Fig1.png)
 
-The bundled Vulkan pipeline cache (`psocache.androidlib`) is unchanged; it may become invalid after firmware updates.
+**Vulkan pipeline cache**
+
+Creating the recorded pipeline states still takes about 13 s on the first launch. To make it faster, the build ships a Vulkan pipeline cache for each headset type (`Assets/psocache.androidlib`), which `VulkanCacheInitializer` copies at startup to the app's internal cache folder, where Unity 6 reads it. With it, the warm-up takes about 1 s on the first launch (Quest 3 and Quest 2). Unity then saves its own cache in the same place whenever the app closes normally, so later launches stay fast.
+
+| File in `Assets/psocache.androidlib/assets` | Used on | Saved with |
+|---|---|---|
+| `vulkan_pso_cache_quest3.bin` | Quest 3, Quest 3S | **Tools > PSO Cache > Save Vulkan PSO Cache (Quest 3)** |
+| `vulkan_pso_cache_quest2.bin` | Quest 2, Quest Pro | **Tools > PSO Cache > Save Vulkan PSO Cache (Quest 2)** |
+
+`VulkanCacheInitializer` picks the file from the headset's device name; Quest 3S and Quest Pro use the file of the headset with the same GPU (tested on Quest 3 and Quest 2 only).
+
+The cache records the Unity version and the GPU driver version. Regenerate both files after a Unity update, after re-recording the graphics states, or after a headset system update that changes the GPU driver. An outdated cache is ignored, so nothing breaks: the first launch is just slower (about 13 s of warm-up), and Unity saves a new cache when the app closes.
+
+To regenerate a cache, on a Quest 3 for `vulkan_pso_cache_quest3.bin`, then on a Quest 2 for `vulkan_pso_cache_quest2.bin`:
+
+1. Install a Development build made with the project as it will ship (same Unity version and recordings). A Development build lets the tool read the cache without root; with a Release build, adb must run as root.
+2. Connect the headset to the computer. The menu item only reads a headset of the matching model (a Quest 3 for **(Quest 3)**, a Quest 2 for **(Quest 2)**): if several headsets are connected it picks that one, and it refuses to save from a headset of another model. To save from a specific headset anyway, set the `ANDROID_SERIAL` environment variable to its serial number before starting Unity.
+3. Clear the app data, so the saved cache comes from this build: `adb shell pm clear com.meta.northstar` (with several headsets connected, add the serial: `adb -s <serial> shell pm clear com.meta.northstar`; `adb devices` lists the serials).
+4. Launch the game and wait until the first beat (Stranded at Sea) has loaded. The pipelines are created during the loading screen.
+5. Close the game with **Exit** in the pause menu (open it with the Menu button or the hand menu gesture). Sending the headset Home (`adb shell input keyevent KEYCODE_HOME`) also closes it and saves the cache. Don't stop it with `adb shell am force-stop` or a "force stop" from Meta Quest Developer Hub: Unity only saves the cache when the game closes normally.
+6. In the Editor, select **Tools > PSO Cache > Save Vulkan PSO Cache (Quest 3)** (or **(Quest 2)**). The Console shows `Vulkan PSO Cache (<size> bytes, made by Unity <version>) successfully saved to: .../vulkan_pso_cache_quest3.bin` and the headset it read. Check that the version is the project's Unity version and that it read the right headset. If it says no valid cache was found, the game wasn't closed in a way that saves the cache (step 5), or the build isn't a Development build.
+7. Check the result with a Release build: install it, clear the app data again (step 3), launch the game, and look for `PrewarmGame: warmed up ... in <time> ms` in logcat. It should be about 1,000 ms on Quest 3 and 750 ms on Quest 2 (13–16 s without a valid cache).
 
 ## Sustained Low Framerate
 

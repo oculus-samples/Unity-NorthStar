@@ -3,6 +3,7 @@ package com.meta.psocache;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.util.Log;
@@ -11,6 +12,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 // Extends ContentProvider in order to get the onCreate callback on library initialization.
 // See: https://www.andretietz.com/2017/09/06/autoinitialise-android-library/
@@ -27,27 +29,38 @@ public class VulkanCacheInitializer extends ContentProvider {
 
         String cacheSuffix = "quest3";
 
-        // Detect Quest 2 devices and use alternative cache
-        if (android.os.Build.DEVICE.equals("hollywood"))
+        // Quest 2 (hollywood) and Quest Pro (seacliff) have the same GPU (Adreno 650) and use the Quest 2 cache;
+        // Quest 3 and Quest 3S (Adreno 740) use the Quest 3 cache
+        if (android.os.Build.DEVICE.equals("hollywood") || android.os.Build.DEVICE.equals("seacliff"))
         {
             cacheSuffix = "quest2";
         }
 
         Log.d("Unity", "Using " + cacheSuffix + " variant...");
 
-        Path androidFilePath = Paths.get(getContext().getExternalCacheDir().getAbsolutePath(), "vulkan_pso_cache.bin");
+        // Unity 6 reads and saves its Vulkan PSO cache in the app's internal cache folder (Unity 2022.3 used the external one)
+        Path androidFilePath = Paths.get(getContext().getCacheDir().getAbsolutePath(), "vulkan_pso_cache.bin");
 
         try (InputStream file = getContext().getAssets().open("vulkan_pso_cache_" + cacheSuffix + ".bin")) {
-            if (Files.exists(androidFilePath)) {
+            // Keep the cache Unity saved on this headset, unless the app was updated since (it may be from an older build or Unity version)
+            if (Files.exists(androidFilePath) && Files.getLastModifiedTime(androidFilePath).toMillis() > getAppUpdateTime()) {
                 Log.d("Unity", "Vulkan PSO cache already exists at " + androidFilePath);
             } else {
                 Log.d("Unity", "Copying Vulkan PSO cache to " + androidFilePath);
-                Files.copy(file, androidFilePath);
+                Files.copy(file, androidFilePath, StandardCopyOption.REPLACE_EXISTING);
             }
         } catch (IOException e) {
             Log.e("Unity", "Failed to initialize Vulkan PSO cache: " + e.toString());
         }
         return true;
+    }
+
+    private long getAppUpdateTime() {
+        try {
+            return getContext().getPackageManager().getPackageInfo(getContext().getPackageName(), 0).lastUpdateTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return 0;
+        }
     }
 
     @Override
