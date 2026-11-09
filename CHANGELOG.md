@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 11/05/2026
+### Update
+* Restore the Quest 2 render scale (1.0), the Quest 3 quality preset on Quest Pro, landscape orientation and late latching, which changed with the move to Unity OpenXR.
+* Apply the Meta XR SDK 207 Project Setup Tool fixes: target Android 14 (API level 34), declare the Horizon OS SDK versions, turn on the Meta XR Subsampled Layout feature and turn off the legacy mapping of hand pinches to buttons. GPU skinning and Graphics Jobs stay off, since North Star is GPU-bound.
+* Remove unused Android features and permissions: the AR Foundation Meta OpenXR features (they made passthrough required and requested the scene and anchor permissions) and the microphone permission.
+* Register the profiling command receiver as exported, as Android 14 requires.
+* Fix black areas and stretched shards in Beat 7 with Application SpaceWarp: the ocean and the debris particles are now left out of the SpaceWarp motion vectors.
+* Remove a duplicate orb monument in Beat 7.
+
 ## 11/01/2026
 ### Update
 * Add Tools > NorthStar > Lighting > Set Up Beat 7 for Baking and Set Up Beat 3 and 4 for Baking, with matching Revert menu items. Beat 3 and 4 and Beat 7 were baked with objects, lights or an environment profile that differ from the saved scene; the setup puts the scene in that state so that generating lighting reproduces the committed bake. The Beat 2 and cabin (Beat 3 and 4, Beat 5) lighting settings now use High Quality lightmap compression, the compression of the committed lightmaps, so baking no longer changes the lightmaps' import settings. See Light Baking.

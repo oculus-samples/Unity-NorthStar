@@ -5,6 +5,7 @@ import com.unity3d.player.UnityPlayerGameActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.content.IntentFilter;
+import androidx.core.content.ContextCompat;
 
 public class NorthStarActivity extends UnityPlayerGameActivity 
 {
@@ -15,7 +16,8 @@ public class NorthStarActivity extends UnityPlayerGameActivity
 		super.onCreate(savedInstanceState);
 
 		profileCommandReceiver = new ProfileCommandReceiver();
-		registerReceiver(profileCommandReceiver, new IntentFilter("com.meta.northstar"));
+		// Exported so that adb (the shell user) can send profiling commands; Android 14 requires the flag
+		ContextCompat.registerReceiver(this, profileCommandReceiver, new IntentFilter("com.meta.northstar"), ContextCompat.RECEIVER_EXPORTED);
 	}
 
 	@Override

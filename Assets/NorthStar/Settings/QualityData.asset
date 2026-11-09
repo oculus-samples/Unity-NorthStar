@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: QualityData
   m_EditorClassIdentifier: 
   <Presets>k__BackingField:
-  - Headsets: 08000000090000000a000000
+  - Headsets: 0800000009000000
     QualityIndex: 0
     PipelineAsset: {fileID: 11400000, guid: a9ec9b2cea5fddc4cafc327d83fe497a, type: 2}
     UseASW: 1
@@ -24,7 +24,7 @@ MonoBehaviour:
     GPUPerformanceLevel: 3
     GraphicsStates:
     - {fileID: -6766982352335285333, guid: f9c9a371ed9125243a111185e392280c, type: 3}
-  - Headsets: 0b0000000c000000
+  - Headsets: 0b0000000c0000000a000000
     QualityIndex: 1
     PipelineAsset: {fileID: 11400000, guid: d0e2fc18fe036412f8223b3b3d9ad574, type: 2}
     UseASW: 1

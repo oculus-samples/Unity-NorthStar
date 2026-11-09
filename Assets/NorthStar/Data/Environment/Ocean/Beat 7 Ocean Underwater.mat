@@ -25,6 +25,7 @@ Material:
   disabledShaderPasses:
   - SHADOWCASTER
   - MOTIONVECTORS
+  - XRMotionVectors
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -207,6 +208,7 @@ Material:
     - _Waves_Visual_Distance_Blend_OFfset: -0.05
     - _Waves_Visual_Falloff_Edge_Hardness: 10
     - _WorkflowMode: 1
+    - _XRMotionVectorsPass: 0
     - _ZTest: 4
     - _ZWrite: 1
     - _ZWriteControl: 0

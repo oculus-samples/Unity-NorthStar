@@ -16,7 +16,11 @@ MonoBehaviour:
     keys:
     - OVRProjectSetup.AllowLogs
     - Meta.XR.SDK.555a8939e2116242b33de093147cd755.Ignored.Android
-    values: 0101
+    - Meta.XR.SDK.d06541f854291e7c2401cf2b86492039.Ignored.Android
+    - Meta.XR.SDK.23622a94b395175c7583687cd1da19d8.Ignored.Android
+    - Meta.XR.SDK.a47596ba0bb99fdc187f42b7be7b1542.Ignored.Android
+    - Meta.XR.SDK.2cf2e96467c8e750aa93ebece9538d83.Ignored.Android
+    values: 010101010101
   intProperties:
     keys: []
     values: 

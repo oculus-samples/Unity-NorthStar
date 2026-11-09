@@ -765,6 +765,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: FX_Orb_Monument
       objectReference: {fileID: 0}
+    - target: {fileID: 2810183684357895797, guid: 3158c1b3cf50ff047a09f98c462b1c8b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6272015755882713669, guid: 3158c1b3cf50ff047a09f98c462b1c8b,
         type: 3}
       propertyPath: m_LocalPosition.x
