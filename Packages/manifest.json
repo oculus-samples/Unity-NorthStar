@@ -3,7 +3,7 @@
     "com.eldnach.shader-variant-analysis": "https://github.com/eldnach/shader-variant-analysis.git",
     "com.hecomi.ulipsync": "https://github.com/hecomi/uLipSync.git#upm",
     "com.meta.movement": "https://github.com/oculus-samples/Unity-Movement.git#45d88649a95e3373945a4b253cd329407d7e33d3",
-    "com.meta.tutorial.framework": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.2",
+    "com.meta.tutorial.framework": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.6",
     "com.meta.utilities": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities",
     "com.meta.utilities.environment": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities.environment",
     "com.meta.utilities.narrative": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities.narrative",

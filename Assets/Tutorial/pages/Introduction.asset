@@ -91,7 +91,7 @@ MonoBehaviour:
     and Optimization:\n- <a href=\"./Documentation/URPModifications.md\">URP Modifications</a>.\n-
     <a href=\"./Documentation/ShadowImportanceVolumes.md\">Shadow Importance Volumes</a>.\n-
     <a href=\"./Documentation/VisibilitySetSystem.md\">Visibility Set System</a>.\n-
-    <a href=\"./Documentation/OptimisingFramerate.md\">Optimization</a>.\n\n\n###
+    <a href=\"./Documentation/LightBaking.md\">Light Baking</a>.\n- <a href=\"./Documentation/OptimisingFramerate.md\">Optimization</a>.\n\n\n###
     Development:\n- <a href=\"./Documentation/MetaSdk.md\">Meta SDK Use</a>.\n- <a
     href=\"./Documentation/BuildInstructions.md\">Build Instructions</a>.\n\n\n#
     Dependencies\n\nThis project uses the following plugins and software:\n\n- <a

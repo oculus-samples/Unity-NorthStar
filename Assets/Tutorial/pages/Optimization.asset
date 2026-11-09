@@ -16,7 +16,7 @@ MonoBehaviour:
   m_hierarchyName: Optimization
   m_context: {fileID: 11400000, guid: 4e52cc0593e52cf48a31fabc7fbf34b0, type: 2}
   m_markdownFile: {fileID: 0}
-  m_priority: 1017
+  m_priority: 1018
   m_overrideMarkdownText: "## Optimizing Framerate\n\nDuring development, we balanced
     framerate targets with visual fidelity, making tradeoffs to meet performance
     and aesthetic goals. Static environments with baked lighting are usually preferred

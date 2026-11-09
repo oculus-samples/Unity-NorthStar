@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6406cf99f3eda9543b76052362849a20, type: 3}
-  m_Name: 18 MetaSdkUse
+  m_Name: 20 Build
   m_EditorClassIdentifier: 
-  m_title: Meta SDKs
-  m_priority: 1018
+  m_title: Build Instructions
+  m_priority: 1020
   m_tutorialConfig: {fileID: 11400000, guid: b356a0b1f496b4b4eb15067276f6d495, type: 2}
   m_showBanner: 0
-  m_markdownPath: ./Documentation/MetaSdk.md
+  m_markdownPath: ./Documentation/BuildInstructions.md
   m_reduceTitleLevelBy1: 0
   m_pageConfigs:
-  - SectionTitle: Meta SDK use
+  - SectionTitle: Build instructions
     ShowSectionInContext: 1
     ShowSectionAsChild: 0
     HideTitle: 0

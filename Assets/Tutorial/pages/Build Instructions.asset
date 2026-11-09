@@ -16,7 +16,7 @@ MonoBehaviour:
   m_hierarchyName: Build Instructions
   m_context: {fileID: 11400000, guid: 4ffcfe8f3e7e4214ca28ea7c194fc10b, type: 2}
   m_markdownFile: {fileID: 0}
-  m_priority: 1019
+  m_priority: 1020
   m_overrideMarkdownText: '# Build Instructions
 
 

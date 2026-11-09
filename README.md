@@ -128,6 +128,7 @@ More information is available in the [Documentation](./Documentation) section of
 - [URP Modifications](./Documentation/URPModifications.md).
 - [Shadow Importance Volumes](./Documentation/ShadowImportanceVolumes.md).
 - [Visibility Set System](./Documentation/VisibilitySetSystem.md).
+- [Light Baking](./Documentation/LightBaking.md).
 - [Optimization](./Documentation/OptimisingFramerate.md).
 
 ### Development:

@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 11/01/2026
+### Update
+* Add Tools > NorthStar > Lighting > Set Up Beat 7 for Baking and Set Up Beat 3 and 4 for Baking, with matching Revert menu items. Beat 3 and 4 and Beat 7 were baked with objects, lights or an environment profile that differ from the saved scene; the setup puts the scene in that state so that generating lighting reproduces the committed bake. The Beat 2 and cabin (Beat 3 and 4, Beat 5) lighting settings now use High Quality lightmap compression, the compression of the committed lightmaps, so baking no longer changes the lightmaps' import settings. See Light Baking.
+* Update the Meta Tutorial Framework to 1.0.6: tables in the in-Editor tutorial pages, and Generate All (on the tutorial config) and Meta > Tutorial Hub > Edit Tutorials > Regenerate All Configs to regenerate the pages.
+
 ## 10/28/2026
 ### Update
 * Switch URP from Compatibility Mode to Render Graph (Compatibility Mode is being removed from URP). The Meta URP modifications that only existed on the Compatibility Mode code path are ported to Render Graph (eye texture MSAA, SpaceWarp motion vectors, the default depth texture), and the sphere mask and telescope passes of the Meta utility packages implement Render Graph (Meta Utilities Environment and Viewport Renderer 1.1.0). See URP Modifications.

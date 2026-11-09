@@ -39,11 +39,11 @@
       "hash": "45d88649a95e3373945a4b253cd329407d7e33d3"
     },
     "com.meta.tutorial.framework": {
-      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.2",
+      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.6",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "3dd9868902b0da1cd7700c9da725aa9fb1ea5da5"
+      "hash": "85e9c82b403d2f0f0cdb2e454ae0ffd4c08de05b"
     },
     "com.meta.utilities": {
       "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities",
