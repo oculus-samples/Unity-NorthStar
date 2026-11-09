@@ -36,6 +36,19 @@ We use ShadowImportanceVolumes to dynamically adjust the shadow map projection, 
 The embedded URP is version 17.3.0. Every modification is marked with a `META CHANGE` comment in the package source.
 
 - URP 17.3 includes its own Reflection Probe Atlas, so the project uses Unity's. When the atlas is disabled (as in the North Star URP assets), the cluster reflection probe loop is skipped and objects keep per-object reflection probes.
-- The project still renders in Compatibility Mode (Render Graph disabled), which URP 17.3 only keeps behind the `URP_COMPATIBILITY_MODE` scripting define.
-- The MSAA optimization in the post-processing pass is turned off on URP 17.3 (`EnablePostAA`), because with MSAA enabled the post-processed image was not the one presented.
-- The telescope's viewport renderer (`com.meta.utilities.viewport-renderer`) is given access to the URP internals it needs in Compatibility Mode.
+
+**Render Graph**
+
+The project renders with Render Graph (Compatibility Mode, which URP 17.3 only keeps behind the `URP_COMPATIBILITY_MODE` scripting define, is off). Some Meta changes only existed on the Compatibility Mode code path, so they have a Render Graph version:
+
+- The XR eye texture doesn't use MSAA when the camera renders into intermediate textures (post-processing does): the eye texture only receives the resolved image. See `UniversalRendererRenderGraph.cs`.
+- The stereo previous view-projection matrix (`unity_StereoMatrixPrevVP`), which the motion vector shaders read for Application SpaceWarp, is set in `XRDepthMotionPass.cs` and `MotionVectors.cs`. In Compatibility Mode the engine set it; without it, SpaceWarp motion vectors are wrong and the image breaks up on the headset.
+- When no depth texture is produced, `_CameraDepthTexture` is set to a far-depth texture, as in Compatibility Mode. Effects that fade against the scene depth (for example the teleport hotspot glow) rely on it.
+
+The custom render passes in the Meta utility packages implement `RecordRenderGraph`: the out-of-bounds sphere mask (`com.meta.utilities.environment`) and the telescope's viewport renderer (`com.meta.utilities.viewport-renderer`). The Compatibility Mode-only changes (`EnablePostAA` in `PostProcessPass.cs`, the eye texture MSAA in `UniversalRenderer.cs`) are kept, so Compatibility Mode can still be turned back on.
+
+### Relevant Files
+- [UniversalRendererRenderGraph.cs](../Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererRenderGraph.cs)
+- [XRDepthMotionPass.cs](../Packages/com.unity.render-pipelines.universal/Runtime/Passes/XRDepthMotionPass.cs)
+- [MotionVectors.cs](../Packages/com.unity.render-pipelines.universal/Runtime/MotionVectors.cs)
+- [UnityInput.hlsl](../Packages/com.unity.render-pipelines.universal/ShaderLibrary/UnityInput.hlsl)

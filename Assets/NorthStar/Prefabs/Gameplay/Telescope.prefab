@@ -249,6 +249,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -270,9 +272,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &860744729818430494
 GameObject:
@@ -419,7 +423,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -494,7 +497,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -581,6 +583,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -602,9 +606,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1439901983826839916
 GameObject:
@@ -751,7 +757,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -826,7 +831,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -911,6 +915,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -932,9 +938,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1806169370218419961
 GameObject:
@@ -987,7 +995,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -1062,7 +1069,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -1206,7 +1212,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -1214,6 +1219,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1980013754819605287
 GameObject:
   m_ObjectHideFlags: 0
@@ -1547,7 +1553,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -1622,7 +1627,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -1885,7 +1889,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2103,7 +2106,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2190,6 +2192,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2211,9 +2215,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4069661359420862913
 GameObject:
@@ -2266,7 +2272,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2341,7 +2346,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2416,7 +2420,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2491,7 +2494,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2660,7 +2662,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -2898,10 +2899,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5104819687536930655}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -3042,6 +3043,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 51379831817389566}
   _kinematicWhileSelected: 0
   _throwWhenUnselected: 1
+  _forceKinematicDisabled: 0
 --- !u!114 &7569611391193181202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3143,7 +3145,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3218,7 +3219,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3293,7 +3293,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3368,7 +3367,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3725,7 +3723,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3831,7 +3828,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 376917929025002155}
   _rigidbody: {fileID: 51379831817389566}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8
@@ -3927,6 +3923,9 @@ MonoBehaviour:
   m_joint: {fileID: 240509745505464649}
   m_eyeJoint: {fileID: 1044054614435727454}
   m_eyePieceMeshRenderer: {fileID: 4244297416441288657}
+  m_spaceWarpExcludedRenderers:
+  - {fileID: 535374155279102395}
+  - {fileID: 2297136669130462181}
   m_parts:
   - Transform: {fileID: 7606534679391957154}
     LocalPositionClosed: {x: 0, y: 0, z: 0}
@@ -4307,10 +4306,10 @@ Rigidbody:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7303106115444843992}
-  serializedVersion: 4
+  serializedVersion: 5
   m_Mass: 1
-  m_Drag: 0
-  m_AngularDrag: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -4451,6 +4450,7 @@ MonoBehaviour:
   _rigidbody: {fileID: 1690311490114506174}
   _kinematicWhileSelected: 0
   _throwWhenUnselected: 1
+  _forceKinematicDisabled: 0
 --- !u!114 &1254176624805979342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4736,6 +4736,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4757,9 +4759,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8557443040474116301
 GameObject:
@@ -4823,6 +4827,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4844,9 +4850,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8743611808039927941
 GameObject:
@@ -5004,6 +5012,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5025,9 +5035,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8845846014295281972
 GameObject:
@@ -5090,6 +5102,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -5111,9 +5125,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8878470420968971904
 GameObject:
@@ -5166,7 +5182,6 @@ MonoBehaviour:
   _data: {fileID: 0}
   _pointableElement: {fileID: 7430487329468883259}
   _rigidbody: {fileID: 1690311490114506174}
-  _physicsGrabbable: {fileID: 0}
   _resetGrabOnGrabsUpdated: 1
   _scoringModifier:
     _positionRotationWeight: 0.8

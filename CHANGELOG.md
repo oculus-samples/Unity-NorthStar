@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/28/2026
+### Update
+* Switch URP from Compatibility Mode to Render Graph (Compatibility Mode is being removed from URP). The Meta URP modifications that only existed on the Compatibility Mode code path are ported to Render Graph (eye texture MSAA, SpaceWarp motion vectors, the default depth texture), and the sphere mask and telescope passes of the Meta utility packages implement Render Graph (Meta Utilities Environment and Viewport Renderer 1.1.0). See URP Modifications.
+* Re-record the Quest 2 and Quest 3 graphics states and Vulkan pipeline caches for Render Graph.
+* Fix the telescope view going black on the headset when held close to the eye: with Render Graph, Application SpaceWarp sends the compositor a depth buffer, and the telescope's eye ring and lens, a few centimetres from the eye, showed black. They are now left out of the SpaceWarp depth and motion vectors.
+
 ## 10/27/2026
 ### Update
 * Fix the bundled Vulkan pipeline cache on Unity 6: it is now copied to the app's internal cache folder, where Unity 6 reads it, and regenerated with Unity 6000.3.13 for Quest 2 and Quest 3. The first launch's shader warm-up drops from about 13 s to about 1 s.

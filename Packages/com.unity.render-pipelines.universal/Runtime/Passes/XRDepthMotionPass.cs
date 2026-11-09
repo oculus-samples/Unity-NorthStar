@@ -219,6 +219,11 @@ namespace UnityEngine.Rendering.Universal
                 {
                     // Setup camera stereo buffer
                     context.cmd.SetGlobalMatrixArray(ShaderPropertyId.previousViewProjectionNoJitterStereo, data.previousViewProjectionStereo);
+                    // META CHANGE START: Set unity_StereoMatrixPrevVP, which the stereo _PrevViewProjMatrix reads (UnityInput.hlsl).
+                    // Compatibility Mode got it from the engine's stereo camera setup; Render Graph doesn't, so the
+                    // SpaceWarp motion vectors were garbage (the compositor warped the image into shards).
+                    context.cmd.SetGlobalMatrixArray(MotionVectorsPersistentData.s_StereoMatrixPrevVP, data.previousViewProjectionStereo);
+                    // META CHANGE END
                     context.cmd.SetGlobalMatrixArray(ShaderPropertyId.viewProjectionNoJitterStereo, data.viewProjectionStereo);
 
                     // SpaceWarp is only available on Vulkan, so these values are always true. This is to support 2 versions of spacewarp

@@ -62,7 +62,7 @@
         "com.meta.utilities": "1.1.1",
         "com.meta.xr.sdk.core": "66.0.0"
       },
-      "hash": "e5906b304a2571a34343d5afebbc584136c498ce"
+      "hash": "c98f8fde0b4669c72cafb6f909aa5f5229aefba5"
     },
     "com.meta.utilities.narrative": {
       "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities.narrative",
@@ -89,7 +89,7 @@
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "8b83db0fcbe20239047ac7b39bddcd5d29a04811"
+      "hash": "c98f8fde0b4669c72cafb6f909aa5f5229aefba5"
     },
     "com.meta.xr.sdk.audio": {
       "version": "85.0.0",

@@ -624,6 +624,22 @@ namespace UnityEngine.Rendering.Universal
             if (cameraData.renderType == CameraRenderType.Base)
                 m_RequiresIntermediateAttachments = RequiresIntermediateAttachments(cameraData, in renderPassInputs, requireCopyFromDepth, applyPostProcessing);
 
+            // META CHANGE START: Set the depth texture to the far Z when no depth texture is produced, like Compatibility Mode
+            // (UniversalRenderer.Setup). Without it, shaders that sample _CameraDepthTexture (depth fade, soft particles) read
+            // an unset or stale texture under Render Graph; e.g. the teleport hotspot glow (FX_HDR_Colored) disappeared.
+            if (cameraData.renderType == CameraRenderType.Base && !requireDepthTexture)
+                Shader.SetGlobalTexture("_CameraDepthTexture", SystemInfo.usesReversedZBuffer ? Texture2D.blackTexture : Texture2D.whiteTexture);
+            // META CHANGE END
+
+#if ENABLE_VR && ENABLE_XR_MODULE
+            // META CHANGE START: Update XR MSAA samples based on intermediate render texture usage for VR performance
+            // Render Graph version of the change in UniversalRenderer.Setup (Compatibility Mode): when the camera renders into
+            // intermediate attachments, the eye texture only receives the final (resolved) image, so it doesn't need MSAA.
+            if (cameraData.xr.enabled && cameraData.renderType == CameraRenderType.Base)
+                Experimental.Rendering.XRSystem.SetDisplayMSAASamples(m_RequiresIntermediateAttachments ? MSAASamples.None : (MSAASamples)cameraData.cameraTargetDescriptor.msaaSamples);
+            // META CHANGE END
+#endif
+
             CreateRenderGraphCameraRenderTargets(renderGraph, isCameraTargetOffscreenDepth, m_RequiresIntermediateAttachments, depthTextureIsDepthFormat);
 
             if (DebugHandler != null)

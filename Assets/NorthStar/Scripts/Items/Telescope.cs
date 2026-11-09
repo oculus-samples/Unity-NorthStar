@@ -1,4 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
+using System.Collections.Generic;
 using Meta.Utilities;
 using Meta.Utilities.ViewportRenderer;
 using Meta.XR.Samples;
@@ -48,6 +49,8 @@ namespace NorthStar
 
         [Header("Eye piece"), SerializeField]
         private MeshRenderer m_eyePieceMeshRenderer;
+        [SerializeField, Tooltip("Eye end meshes kept out of the Application SpaceWarp depth and motion vectors (see SetupSpaceWarp)")]
+        private Renderer[] m_spaceWarpExcludedRenderers;
 
         [System.Serializable]
         private struct Part
@@ -95,6 +98,8 @@ namespace NorthStar
 
         private RenderTexture m_telescopeRenderTexture;
 
+        private readonly List<Material> m_spaceWarpMaterials = new();
+
         protected override void Start()
         {
             base.Start();
@@ -106,6 +111,35 @@ namespace NorthStar
             SetEyeStability(0);
 
             m_telescopeRenderer.MarkForPrewarm();
+
+            SetupSpaceWarp();
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var material in m_spaceWarpMaterials)
+            {
+                Destroy(material);
+            }
+        }
+
+        /// <summary>
+        /// Application SpaceWarp sends the compositor a depth and motion vector buffer, rendered from each material's
+        /// "XRMotionVectors" pass. When looking through the telescope, the eye ring and lens are a few centimetres from
+        /// the eye, and the compositor shows that area black. Keep these meshes out of that pass (the lens shows the
+        /// zoomed view, not its own surface).
+        /// </summary>
+        private void SetupSpaceWarp()
+        {
+            foreach (var meshRenderer in m_spaceWarpExcludedRenderers)
+            {
+                // Per-renderer material instances: the eye ring's material is shared with other props
+                foreach (var material in meshRenderer.materials)
+                {
+                    material.SetShaderPassEnabled("XRMotionVectors", false);
+                    m_spaceWarpMaterials.Add(material);
+                }
+            }
         }
 
         private void Update()

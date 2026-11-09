@@ -10,6 +10,8 @@ namespace UnityEngine.Rendering.Universal
 
         private const int k_MaxViewPerPass = 2;
         private Matrix4x4[] m_stagingMatrixArray = new Matrix4x4[k_MaxViewPerPass]; // Staging matrix to avoid allocating memory every frame when setting shader properties.
+        // META CHANGE: Stereo previous view-projection matrix read by the stereo _PrevViewProjMatrix (UnityInput.hlsl)
+        internal static readonly int s_StereoMatrixPrevVP = Shader.PropertyToID("unity_StereoMatrixPrevVP");
         private const int k_EyeCount = 4;
         private int m_numPreviousViews = 0;
 
@@ -277,6 +279,10 @@ namespace UnityEngine.Rendering.Universal
 
                 Array.Copy(previousViewProjectionStereo, viewStartIndex, m_stagingMatrixArray, 0, xr.viewCount);
                 cmd.SetGlobalMatrixArray(ShaderPropertyId.previousViewProjectionNoJitterStereo, m_stagingMatrixArray);
+                // META CHANGE START: Set unity_StereoMatrixPrevVP, which the stereo _PrevViewProjMatrix reads (UnityInput.hlsl).
+                // Compatibility Mode got it from the engine's stereo camera setup; Render Graph doesn't, so it stayed zero.
+                cmd.SetGlobalMatrixArray(s_StereoMatrixPrevVP, m_stagingMatrixArray);
+                // META CHANGE END
                 Array.Copy(viewProjectionStereo, viewStartIndex, m_stagingMatrixArray, 0, xr.viewCount);
                 cmd.SetGlobalMatrixArray(ShaderPropertyId.viewProjectionNoJitterStereo, m_stagingMatrixArray);
             }
