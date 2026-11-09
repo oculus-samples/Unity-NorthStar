@@ -37,8 +37,11 @@ namespace NorthStar
             public OVRPlugin.ProcessorPerformanceLevel CPUPerformanceLevel;
             public OVRPlugin.ProcessorPerformanceLevel GPUPerformanceLevel;
 
-            public ShaderVariantCollection ShaderVariants;
-            public ShaderVariantCollectionSO ShaderVariantsSO;
+            /// <summary>
+            /// Pipeline states recorded on this headset type (see GraphicsStateRecorder), warmed up by PrewarmGame during the loading screen.
+            /// One entry per recording session (story playthrough, free roam, ...).
+            /// </summary>
+            public UnityEngine.Experimental.Rendering.GraphicsStateCollection[] GraphicsStates;
         }
 
         [field: SerializeField] public QualityData QualityData { get; private set; }

@@ -30,6 +30,12 @@ The Unity profiler was invaluable for diagnosing CPU performance, although some 
 
 ![](./Images//OptimisingFramerate/Fig2.png)
 
+To find short hitches on the headset, a Development build can write Unity Profiler logs on the device (`Profiler.logFile` and `Profiler.enableBinaryLog`) for a few seconds around the moment to check, for example a story step or a teleport. Pull the `.raw` files and open them in the Editor's Profiler window. During the Unity 6.3 update, this showed that the hitches were pipeline creation (`CreateGraphicsPipelineImpl`) on the render thread, which led to the work in [Shader Compilation](#shader-compilation).
+
+**Perfetto GPU Render Stages**
+
+To compare the GPU passes of two builds, we captured Perfetto traces with the GPU render stages data source enabled. Each render pass shows its resolution, MSAA level, bins, and color/depth store costs, which shows where GPU time goes without a full RenderDoc capture. The GPU clock changes during a session, so compare GPU work (App GPU time × GPU clock, both in the VrApi logcat line) or switch the setting back and forth at the same view, rather than comparing two separate runs in milliseconds.
+
 **Frame Budget**
 
 Aiming for a 72Hz refresh rate gave us a frame budget of 13.88ms. It's crucial to keep the game within this budget to prevent noticeable slowdowns, which are problematic in VR due to potential comfort issues like simulator sickness.
@@ -82,31 +88,39 @@ Originally, we updated reflection probes dynamically when lighting changed signi
 
 ## Shader Compilation
 
-Near the project’s end, we noticed frame spikes from shader compilation. Avoiding shader compilation required tracking all shader variants used during gameplay and pre-loading them during load time. Unity allows tracking shader variants in the editor and saving them to a ShaderVariantCollection asset. However, differences between editor and build and between platforms make it difficult to gather a trusted list of shader variants.
+Near the project’s end, we noticed frame spikes from shader compilation. Modern graphics APIs, like Vulkan, render many draw calls with little overhead. However, each unique combination of shader variant and graphics state (vertex layout, render target formats and MSAA, blend and depth state) needs a pipeline state object (PSO), which the driver compiles the first time it is used. Complex shaders can take significant time, up to 500ms, and on Quest a heavy pipeline takes 40–50 ms, so a new area or a dialogue start can freeze the image for several hundred milliseconds while a dozen pipelines are created.
 
-![](./Images//OptimisingFramerate/Fig0.png)
+The project was first built with Unity 2022.3, where we wrote our own pre-warmer: it logged the shader variants used on device (Graphics settings, "Log Shader Compilation") and drew them as 1-pixel triangles during the loading screen with known mesh layouts and lighting combinations. That approach depends on recreating the exact keyword and render state combinations by hand, and it broke with the update to Unity 6.3 and URP 17.3, which set different global keywords and render passes.
 
-Another build option logs all shader variants loaded in a build.
+Unity 6 records PSOs directly on device with a [`GraphicsStateCollection`](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Experimental.Rendering.GraphicsStateCollection.html), which we now use:
+
+- **Record**: `GraphicsStateRecorder` traces every shader variant and graphics state used while you play, in a Development build. Start the app with the `record_graphics_states` intent extra and play through:
+
+  ```
+  adb shell am start -n com.meta.northstar/com.meta.northstar.NorthStarActivity --es record_graphics_states quest3_story
+  adb pull /sdcard/Android/data/com.meta.northstar/files/quest3_story.graphicsstate
+  ```
+
+  The file is saved at every scene change and when the app is paused or closed. Release builds can't record (Unity saves an empty collection).
+- **Cover the whole game**: a collection only contains what was on screen. Record the full story in order, a free-roam pass that visits every teleport point of each beat, Free Sail, and the menus (in one session or several).
+- **Per quality preset**: PSOs depend on the render settings, so record on each headset type that has its own preset in `QualityData` (Quest 2, used by Quest 1 and Quest Pro too; Quest 3, used by Quest 3S too). Copy the `.graphicsstate` files to `Assets/NorthStar/Shaders/Collections` and add them to the preset's **Graphics States** list; `PrewarmGame` warms all of them. Keep the recordings as separate files: copying graphics states into another collection through the API drops some of them.
+- **Warm up**: `PrewarmGame` creates the preset's pipeline states on worker threads during the loading screen (`GraphicsStateCollection.WarmUpProgressively`), and the loading bar follows the warm-up progress.
+- **Check**: with "Log Shader Compilation" enabled, a Development build logs `Uploaded shader variant to the GPU driver: ...` for every shader compiled at runtime. After the loading screen there should be almost none.
+- **Re-record** after changing shaders, materials, URP settings or the Unity/URP version. Missing entries aren't an error: they compile during gameplay, as before.
+
+The **Check** step uses the "Log Shader Compilation" option in the Graphics settings:
 
 ![](./Images//OptimisingFramerate/Fig4.png)
 
-Combining this with LogCat after a full playthrough, we obtained an accurate list of shader variants used by the game.
+Read the Unity log with logcat, for example with a custom command in Meta Quest Developer Hub:
 
 ![](./Images//OptimisingFramerate/Fig6.png)
 
-The raw output looks like this:
+Each shader compiled at runtime appears as a line like these (Unity 6 format):
 
 ![](./Images//OptimisingFramerate/Fig1.png)
 
-We wrote an editor script to process this file and create a ShaderVariantCollection for loading during game initialization. However, this did not fix the frame spikes.
-
-**PSO Creation**
-
-Modern graphics APIs, like Vulkan, render many draw calls with little overhead. However, each unique shader and graphics state combination requires device-specific preprocessing and optimizations at the driver level. Complex shaders can take significant time, up to 500ms. Worse, it’s not just each shader variant but the combination of shader variant and pipeline state. Vertex attribute layout and render target can trigger new PSOs, causing frame spikes.
-
-Unity 6 can record and cache all PSOs during gameplay, distributing them with a build and pre-loading at startup. We used Unity 2022.3, so we created our own solution. We wrote a pre-warmer to force Unity to generate all required PSOs by combining the shader variant list with known mesh attributes, lighting, light-probe, and render target combinations, rendering them as a 1-pixel triangle outside the player’s view during the loading screen.
-
-This process was slow initially, taking about a minute, but became almost instant due to Unity’s internal PSO cache. We later bundled this cache with builds, though it may become invalid after firmware updates.
+The bundled Vulkan pipeline cache (`psocache.androidlib`) is unchanged; it may become invalid after firmware updates.
 
 ## Sustained Low Framerate
 

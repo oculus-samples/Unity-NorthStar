@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/26/2026
+### Update
+* Replace the shader prewarm with Unity 6 GraphicsStateCollection: pipeline states recorded on Quest 2 and Quest 3 are created during the loading screen, which removes most gameplay hitches from shader and pipeline compilation (dialogue starts, scene loads, teleports). See Optimizing Framerate > Shader Compilation for how to record them.
+
 ## 10/23/2026
 ### Update
 * Update to Unity 6000.3.13f1 and URP 17.3.0 (the Meta modifications are ported to the embedded URP package).

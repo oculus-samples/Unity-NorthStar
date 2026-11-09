@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Optimization
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Optimization
   m_hierarchyName: Optimization
   m_context: {fileID: 11400000, guid: 4e52cc0593e52cf48a31fabc7fbf34b0, type: 2}
@@ -40,29 +40,41 @@ MonoBehaviour:
     to individual draw calls, we used the Meta fork of RenderDoc to get frame timings
     directly.\n\n![](./Images//OptimisingFramerate/Fig5.png)\n\n**Unity Profiler**\n\nThe
     Unity profiler was invaluable for diagnosing CPU performance, although some calls
-    can be opaque, making it difficult to identify the actual problem.\n\n![](./Images//OptimisingFramerate/Fig2.png)\n\n**Frame
-    Budget**\n\nAiming for a 72Hz refresh rate gave us a frame budget of 13.88ms.
-    It's crucial to keep the game within this budget to prevent noticeable slowdowns,
-    which are problematic in VR due to potential comfort issues like simulator sickness.\n\n**Fixed
-    Costs**\n\nSome fixed costs per frame cannot be optimized or removed as they
-    are critical to the game\u2019s functionality. These include the Meta SDK for
-    device management, input, tracking, and PhaseSync.\n\n**Meta SDK**\n\nCertain
-    Meta SDK features are expensive, such as Inside Out Full Body Tracking and using
-    many grab points on an object. For instance, a large trigger volume intersecting
-    with an object containing multiple grab points (like the ship\u2019s steering
-    wheel) caused unexpected framerate drops. We removed the large trigger volume
-    to prevent intersection with grab points.\n\n**PhaseSync**\n\nPhaseSync, an automated
-    frame pacing solution by Meta, synchronizes frame delivery to reduce latency.
-    It works well when frames are delivered steadily. However, if framerate is unstable,
-    it overestimates wait time, causing delays before frames can begin processing
-    in Unity, worsening framerate issues. Consistently reaching the target refresh
-    rate improves game feel and responsiveness by reducing latency between user input
-    and frame rendering.\n\n## Low Framerate Causes and Solutions\n\nWe identified
-    several sources of frame spikes and implemented solutions:\n\n**Asset Loading
-    & Deserialization**\n- Preloaded required assets to avoid unexpected asset loading.\n-
-    Used object pooling instead of instantiating prefabs at runtime.\n\n**Expensive
-    Calls**\n- Avoided `FindObjectsOfType()` and `GetComponentsInChildren()`, replacing
-    them with Meta\u2019s [AutoSet](https://github.com/meta-quest/Unity-UtilityPackages/blob/main/com.meta.utilities/README.md)
+    can be opaque, making it difficult to identify the actual problem.\n\n![](./Images//OptimisingFramerate/Fig2.png)\n\nTo
+    find short hitches on the headset, a Development build can write Unity Profiler
+    logs on the device (`Profiler.logFile` and `Profiler.enableBinaryLog`) for a
+    few seconds around the moment to check, for example a story step or a teleport.
+    Pull the `.raw` files and open them in the Editor's Profiler window. During the
+    Unity 6.3 update, this showed that the hitches were pipeline creation (`CreateGraphicsPipelineImpl`)
+    on the render thread, which led to the work in [Shader Compilation](#shader-compilation).\n\n**Perfetto
+    GPU Render Stages**\n\nTo compare the GPU passes of two builds, we captured Perfetto
+    traces with the GPU render stages data source enabled. Each render pass shows
+    its resolution, MSAA level, bins, and color/depth store costs, which shows where
+    GPU time goes without a full RenderDoc capture. The GPU clock changes during
+    a session, so compare GPU work (App GPU time \xD7 GPU clock, both in the VrApi
+    logcat line) or switch the setting back and forth at the same view, rather than
+    comparing two separate runs in milliseconds.\n\n**Frame Budget**\n\nAiming for
+    a 72Hz refresh rate gave us a frame budget of 13.88ms. It's crucial to keep the
+    game within this budget to prevent noticeable slowdowns, which are problematic
+    in VR due to potential comfort issues like simulator sickness.\n\n**Fixed Costs**\n\nSome
+    fixed costs per frame cannot be optimized or removed as they are critical to
+    the game\u2019s functionality. These include the Meta SDK for device management,
+    input, tracking, and PhaseSync.\n\n**Meta SDK**\n\nCertain Meta SDK features
+    are expensive, such as Inside Out Full Body Tracking and using many grab points
+    on an object. For instance, a large trigger volume intersecting with an object
+    containing multiple grab points (like the ship\u2019s steering wheel) caused
+    unexpected framerate drops. We removed the large trigger volume to prevent intersection
+    with grab points.\n\n**PhaseSync**\n\nPhaseSync, an automated frame pacing solution
+    by Meta, synchronizes frame delivery to reduce latency. It works well when frames
+    are delivered steadily. However, if framerate is unstable, it overestimates wait
+    time, causing delays before frames can begin processing in Unity, worsening framerate
+    issues. Consistently reaching the target refresh rate improves game feel and
+    responsiveness by reducing latency between user input and frame rendering.\n\n##
+    Low Framerate Causes and Solutions\n\nWe identified several sources of frame
+    spikes and implemented solutions:\n\n**Asset Loading & Deserialization**\n- Preloaded
+    required assets to avoid unexpected asset loading.\n- Used object pooling instead
+    of instantiating prefabs at runtime.\n\n**Expensive Calls**\n- Avoided `FindObjectsOfType()`
+    and `GetComponentsInChildren()`, replacing them with Meta\u2019s [AutoSet](https://github.com/meta-quest/Unity-UtilityPackages/blob/main/com.meta.utilities/README.md)
     attribute for asynchronous component gathering.\n\n**GameObject Activation and
     Start/Awake Callbacks**\nThese callbacks can be expensive when objects are activated.
     Disabled objects wait until first activation, causing in-game slowdowns. This
@@ -88,55 +100,74 @@ MonoBehaviour:
     dynamically when lighting changed significantly, but this was costly. We created
     a probe blending system to blend pre-baked start and end environment conditions
     smoothly.\n\n## Shader Compilation\n\nNear the project\u2019s end, we noticed
-    frame spikes from shader compilation. Avoiding shader compilation required tracking
-    all shader variants used during gameplay and pre-loading them during load time.
-    Unity allows tracking shader variants in the editor and saving them to a ShaderVariantCollection
-    asset. However, differences between editor and build and between platforms make
-    it difficult to gather a trusted list of shader variants.\n\n![](./Images//OptimisingFramerate/Fig0.png)\n\nAnother
-    build option logs all shader variants loaded in a build.\n\n![](./Images//OptimisingFramerate/Fig4.png)\n\nCombining
-    this with LogCat after a full playthrough, we obtained an accurate list of shader
-    variants used by the game.\n\n![](./Images//OptimisingFramerate/Fig6.png)\n\nThe
-    raw output looks like this:\n\n![](./Images//OptimisingFramerate/Fig1.png)\n\nWe
-    wrote an editor script to process this file and create a ShaderVariantCollection
-    for loading during game initialization. However, this did not fix the frame spikes.\n\n**PSO
-    Creation**\n\nModern graphics APIs, like Vulkan, render many draw calls with
-    little overhead. However, each unique shader and graphics state combination requires
-    device-specific preprocessing and optimizations at the driver level. Complex
-    shaders can take significant time, up to 500ms. Worse, it\u2019s not just each
-    shader variant but the combination of shader variant and pipeline state. Vertex
-    attribute layout and render target can trigger new PSOs, causing frame spikes.\n\nUnity
-    6 can record and cache all PSOs during gameplay, distributing them with a build
-    and pre-loading at startup. We used Unity 2022.3, so we created our own solution.
-    We wrote a pre-warmer to force Unity to generate all required PSOs by combining
-    the shader variant list with known mesh attributes, lighting, light-probe, and
-    render target combinations, rendering them as a 1-pixel triangle outside the
-    player\u2019s view during the loading screen.\n\nThis process was slow initially,
-    taking about a minute, but became almost instant due to Unity\u2019s internal
-    PSO cache. We later bundled this cache with builds, though it may become invalid
-    after firmware updates.\n\n## Sustained Low Framerate\n\nSustained low framerate
-    occurs when the frame budget is exceeded each frame, due to CPU or GPU timings.
-    If excessive CPU time causes this, it's called CPU bound. If the GPU is the cause,
-    it's GPU bound. In our project, both CPU and GPU have been bottlenecks at different
-    times, depending on the resources needed to render a frame.\n\n**Script Callbacks
-    \u2013 CPU**\n\nScript callbacks are executed at predefined points during the
-    frame, sequentially on the main thread. This means the frame processing speed
-    is limited by the main thread's completion time. While some rendering tasks can
-    run in parallel on separate threads, they eventually must wait for the main thread.
-    Therefore, we must manage our single-threaded code budget carefully.\n\n_Examples:_\n\n-
-    Update / LateUpdate\n- FixedUpdate / OnTriggerStay / OnCollisionEnter\n\n**Physics
-    \u2013 CPU**\n\nManaging physics was straightforward by avoiding too many complex
-    dynamic objects or dense mesh colliders. More simulated objects and colliders
-    increase physics costs. Collision and trigger script callbacks also add overhead
-    and should be minimized.\n\nSimulation and collision detection are multi-threaded
-    via PhysX, but queries like Physics.SphereCastNonAlloc() still block the main
-    thread. For the rope system, we used OverlapSphereCommand in Burst jobs.\n\n**Burst
-    Jobs - CPU**\n\nWe used Unity Burst Jobs to enhance performance in key areas
-    like rope physics and ocean simulation. These jobs run on worker threads, freeing
-    the main thread for parallel tasks.\n\nTo maximize the Job System, we start jobs
-    at the beginning of Update() and complete them at the end of LateUpdate(). This
-    allows jobs to run on worker threads without blocking the main thread.\n\n**Render
-    Thread - CPU**\n\nReducing active game objects by merging meshes and materials
-    kept the render thread efficient.\n\n**Rendering \u2013 GPU**\n\n![](./Images//OptimisingFramerate/Fig8.png)\n![](./Images/OptimisingFramerate/Fig3.png)\n\n*Comparison
+    frame spikes from shader compilation. Modern graphics APIs, like Vulkan, render
+    many draw calls with little overhead. However, each unique combination of shader
+    variant and graphics state (vertex layout, render target formats and MSAA, blend
+    and depth state) needs a pipeline state object (PSO), which the driver compiles
+    the first time it is used. Complex shaders can take significant time, up to 500ms,
+    and on Quest a heavy pipeline takes 40\u201350 ms, so a new area or a dialogue
+    start can freeze the image for several hundred milliseconds while a dozen pipelines
+    are created.\n\nThe project was first built with Unity 2022.3, where we wrote
+    our own pre-warmer: it logged the shader variants used on device (Graphics settings,
+    \"Log Shader Compilation\") and drew them as 1-pixel triangles during the loading
+    screen with known mesh layouts and lighting combinations. That approach depends
+    on recreating the exact keyword and render state combinations by hand, and it
+    broke with the update to Unity 6.3 and URP 17.3, which set different global keywords
+    and render passes.\n\nUnity 6 records PSOs directly on device with a [`GraphicsStateCollection`](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Experimental.Rendering.GraphicsStateCollection.html),
+    which we now use:\n\n- **Record**: `GraphicsStateRecorder` traces every shader
+    variant and graphics state used while you play, in a Development build. Start
+    the app with the `record_graphics_states` intent extra and play through:\n\n 
+    ```\n  adb shell am start -n com.meta.northstar/com.meta.northstar.NorthStarActivity
+    --es record_graphics_states quest3_story\n  adb pull /sdcard/Android/data/com.meta.northstar/files/quest3_story.graphicsstate\n 
+    ```\n\n  The file is saved at every scene change and when the app is paused or
+    closed. Release builds can't record (Unity saves an empty collection).\n- **Cover
+    the whole game**: a collection only contains what was on screen. Record the full
+    story in order, a free-roam pass that visits every teleport point of each beat,
+    Free Sail, and the menus (in one session or several).\n- **Per quality preset**:
+    PSOs depend on the render settings, so record on each headset type that has its
+    own preset in `QualityData` (Quest 2, used by Quest 1 and Quest Pro too; Quest
+    3, used by Quest 3S too). Copy the `.graphicsstate` files to `Assets/NorthStar/Shaders/Collections`
+    and add them to the preset's **Graphics States** list; `PrewarmGame` warms all
+    of them. Keep the recordings as separate files: copying graphics states into
+    another collection through the API drops some of them.\n- **Warm up**: `PrewarmGame`
+    creates the preset's pipeline states on worker threads during the loading screen
+    (`GraphicsStateCollection.WarmUpProgressively`), and the loading bar follows
+    the warm-up progress.\n- **Check**: with \"Log Shader Compilation\" enabled,
+    a Development build logs `Uploaded shader variant to the GPU driver: ...` for
+    every shader compiled at runtime. After the loading screen there should be almost
+    none.\n- **Re-record** after changing shaders, materials, URP settings or the
+    Unity/URP version. Missing entries aren't an error: they compile during gameplay,
+    as before.\n\nThe **Check** step uses the \"Log Shader Compilation\" option in
+    the Graphics settings:\n\n![](./Images//OptimisingFramerate/Fig4.png)\n\nRead
+    the Unity log with logcat, for example with a custom command in Meta Quest Developer
+    Hub:\n\n![](./Images//OptimisingFramerate/Fig6.png)\n\nEach shader compiled at
+    runtime appears as a line like these (Unity 6 format):\n\n![](./Images//OptimisingFramerate/Fig1.png)\n\nThe
+    bundled Vulkan pipeline cache (`psocache.androidlib`) is unchanged; it may become
+    invalid after firmware updates.\n\n## Sustained Low Framerate\n\nSustained low
+    framerate occurs when the frame budget is exceeded each frame, due to CPU or
+    GPU timings. If excessive CPU time causes this, it's called CPU bound. If the
+    GPU is the cause, it's GPU bound. In our project, both CPU and GPU have been
+    bottlenecks at different times, depending on the resources needed to render a
+    frame.\n\n**Script Callbacks \u2013 CPU**\n\nScript callbacks are executed at
+    predefined points during the frame, sequentially on the main thread. This means
+    the frame processing speed is limited by the main thread's completion time. While
+    some rendering tasks can run in parallel on separate threads, they eventually
+    must wait for the main thread. Therefore, we must manage our single-threaded
+    code budget carefully.\n\n_Examples:_\n\n- Update / LateUpdate\n- FixedUpdate
+    / OnTriggerStay / OnCollisionEnter\n\n**Physics \u2013 CPU**\n\nManaging physics
+    was straightforward by avoiding too many complex dynamic objects or dense mesh
+    colliders. More simulated objects and colliders increase physics costs. Collision
+    and trigger script callbacks also add overhead and should be minimized.\n\nSimulation
+    and collision detection are multi-threaded via PhysX, but queries like Physics.SphereCastNonAlloc()
+    still block the main thread. For the rope system, we used OverlapSphereCommand
+    in Burst jobs.\n\n**Burst Jobs - CPU**\n\nWe used Unity Burst Jobs to enhance
+    performance in key areas like rope physics and ocean simulation. These jobs run
+    on worker threads, freeing the main thread for parallel tasks.\n\nTo maximize
+    the Job System, we start jobs at the beginning of Update() and complete them
+    at the end of LateUpdate(). This allows jobs to run on worker threads without
+    blocking the main thread.\n\n**Render Thread - CPU**\n\nReducing active game
+    objects by merging meshes and materials kept the render thread efficient.\n\n**Rendering
+    \u2013 GPU**\n\n![](./Images//OptimisingFramerate/Fig8.png)\n![](./Images/OptimisingFramerate/Fig3.png)\n\n*Comparison
     of the same shader before and after optimization. Green is faster.*\n\n## Rendering
     Optimizations\n\nRendering optimizations could fill an entire article, but here
     are some key actions we took:\n\n**Shader Instructions**\n\nA central shader

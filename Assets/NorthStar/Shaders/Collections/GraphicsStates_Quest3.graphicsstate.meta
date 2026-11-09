@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 408424613acc52f4b98ef8f58d12c5ca
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 12391, guid: 0000000000000000e000000000000000, type: 0}
+  runtimePlatform: 11
+  graphicsDeviceType: 21
+  version: 0
+  qualityLevelName: Quest3
+  shaderVariantCount: 528
+  graphicsStateCount: 838

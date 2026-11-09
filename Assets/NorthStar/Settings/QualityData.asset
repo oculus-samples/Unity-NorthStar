@@ -22,8 +22,8 @@ MonoBehaviour:
     TargetFramerate: 72
     CPUPerformanceLevel: 2
     GPUPerformanceLevel: 3
-    ShaderVariants: {fileID: 20000000, guid: e737163682ae89e4c9f90c8097aab9dd, type: 2}
-    ShaderVariantsSO: {fileID: 11400000, guid: 53f3bbfcbe877374eaf25d6d8fcafb7a, type: 2}
+    GraphicsStates:
+    - {fileID: -6766982352335285333, guid: f9c9a371ed9125243a111185e392280c, type: 3}
   - Headsets: 0b0000000c000000
     QualityIndex: 1
     PipelineAsset: {fileID: 11400000, guid: d0e2fc18fe036412f8223b3b3d9ad574, type: 2}
@@ -33,8 +33,8 @@ MonoBehaviour:
     TargetFramerate: 90
     CPUPerformanceLevel: 2
     GPUPerformanceLevel: 2
-    ShaderVariants: {fileID: 20000000, guid: 0303754b2c3dad84ebb483a63c4506c3, type: 2}
-    ShaderVariantsSO: {fileID: 11400000, guid: 1848248d68d47e54cbfb47e001b4fa1c, type: 2}
+    GraphicsStates:
+    - {fileID: -6766982352335285333, guid: 408424613acc52f4b98ef8f58d12c5ca, type: 3}
   - Headsets: 0510000006100000071000000810000009100000
     QualityIndex: 2
     PipelineAsset: {fileID: 11400000, guid: a384ae6c288bd10429aa81b7368dbef3, type: 2}
@@ -44,5 +44,4 @@ MonoBehaviour:
     TargetFramerate: 90
     CPUPerformanceLevel: 0
     GPUPerformanceLevel: 0
-    ShaderVariants: {fileID: 20000000, guid: 0303754b2c3dad84ebb483a63c4506c3, type: 2}
-    ShaderVariantsSO: {fileID: 11400000, guid: 1848248d68d47e54cbfb47e001b4fa1c, type: 2}
+    GraphicsStates: []
