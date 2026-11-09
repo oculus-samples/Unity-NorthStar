@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Meta SDKs
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Meta SDKs
   m_hierarchyName: Meta SDKs
   m_context: {fileID: 11400000, guid: 9002a5bb8dd47b040986514a6a2c9d40, type: 2}
@@ -48,7 +48,8 @@ MonoBehaviour:
     [Gestures](https://developers.meta.com/horizon/documentation/unity/unity-isdk-hand-pose-detection/)
 
     -
-    [Meta URP Fork](https://github.com/Oculus-VR/Unity-Graphics/tree/2022.3/14.0.10-oculus-app-spacewarp/Packages)
+    Universal Render Pipeline 17.3 with Meta modifications, embedded in this project
+    (see [URP Modifications](./URPModifications.md))
 
 '
   m_overrideMarkdownRoot: .\Documentation/

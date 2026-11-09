@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEditor.ShaderGraph;
 using UnityEditor.ShaderGraph.Legacy;
+using UnityEngine.UIElements;
 using static UnityEditor.Rendering.Universal.ShaderGraph.SubShaderUtils;
 using static Unity.Rendering.Universal.ShaderUtils;
 
@@ -14,6 +15,33 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
         static readonly GUID kSourceCodeGuid = new GUID("97c3f7dcb477ec842aa878573640313a"); // UniversalUnlitSubTarget.cs
 
         public override int latestVersion => 2;
+
+        [SerializeField]
+        bool m_KeepLightingVariants = false;
+
+        [SerializeField]
+        bool m_DefaultDecalBlending = true;
+
+        [SerializeField]
+        bool m_DefaultSSAO = true;
+
+        public bool keepLightingVariants
+        {
+            get => m_KeepLightingVariants;
+            set => m_KeepLightingVariants = value;
+        }
+
+        public bool defaultDecalBlending
+        {
+            get => m_DefaultDecalBlending;
+            set => m_DefaultDecalBlending = value;
+        }
+
+        public bool defaultSSAO
+        {
+            get => m_DefaultSSAO;
+            set => m_DefaultSSAO = value;
+        }
 
         public UniversalUnlitSubTarget()
         {
@@ -66,6 +94,9 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
             material.SetFloat(Property.QueueOffset, 0.0f);
             material.SetFloat(Property.QueueControl, (float)BaseShaderGUI.QueueControl.Auto);
 
+            if (IsSpacewarpSupported())
+                material.SetFloat(Property.XrMotionVectorsPass, 1.0f);
+
             // call the full unlit material setup function
             ShaderGraphUnlitGUI.UpdateMaterial(material, MaterialUpdateType.CreatedNewMaterial);
         }
@@ -109,6 +140,9 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
             // We initialize queue control to -1 to indicate to UpdateMaterial that it needs to initialize it properly on the material.
             collector.AddFloatProperty(Property.QueueOffset, 0.0f);
             collector.AddFloatProperty(Property.QueueControl, -1.0f);
+
+            if (IsSpacewarpSupported())
+                collector.AddFloatProperty(Property.XrMotionVectorsPass, 1.0f);
         }
 
         public override void GetPropertiesGUI(ref TargetPropertyGUIContext context, Action onChange, Action<String> registerUndo)
@@ -116,6 +150,39 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
             var universalTarget = (target as UniversalTarget);
             universalTarget.AddDefaultMaterialOverrideGUI(ref context, onChange, registerUndo);
             universalTarget.AddDefaultSurfacePropertiesGUI(ref context, onChange, registerUndo, showReceiveShadows: false);
+
+            // Unlit option to add additional realtime lighting variants. Useful for custom lighting.
+            context.AddProperty("Keep Lighting Variants", new Toggle() { value = keepLightingVariants }, (evt) =>
+            {
+                if (Equals(keepLightingVariants, evt.newValue))
+                    return;
+
+                registerUndo("Change Keep Lighting Variants");
+                keepLightingVariants = evt.newValue;
+                onChange();
+            });
+
+            // Unlit option to disable default decal blending behaviour.
+            context.AddProperty("Default Decal Blending", new Toggle() { value = defaultDecalBlending }, (evt) =>
+            {
+                if (Equals(defaultDecalBlending, evt.newValue))
+                    return;
+
+                registerUndo("Change Default Decal Blending");
+                defaultDecalBlending = evt.newValue;
+                onChange();
+            });
+
+            // Unlit option to disable default SSAO behaviour.
+            context.AddProperty("Default SSAO", new Toggle() { value = defaultSSAO }, (evt) =>
+            {
+                if (Equals(defaultSSAO, evt.newValue))
+                    return;
+
+                registerUndo("Change Default SSAO");
+                defaultSSAO = evt.newValue;
+                onChange();
+            });
         }
 
         public bool TryUpgradeFromMasterNode(IMasterNode1 masterNode, out Dictionary<BlockFieldDescriptor, int> blockMap)
@@ -182,6 +249,9 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
                     result.customTags = string.Concat(result.customTags, " ", UniversalTarget.kAlwaysRenderMotionVectorsTag);
                 result.passes.Add(PassVariant(CorePasses.MotionVectors(target), CorePragmas.MotionVectors));
 
+                if (IsSpacewarpSupported())
+                    result.passes.Add(PassVariant(CorePasses.XRMotionVectors(target), CorePragmas.XRMotionVectors));
+
                 result.passes.Add(PassVariant(UnlitPasses.DepthNormalOnly(target), CorePragmas.Instanced));
 
                 if (target.castShadows || target.allowMaterialOverride)
@@ -200,9 +270,35 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
         }
         #endregion
 
-        #region Pass
+        #region Passes
         static class UnlitPasses
         {
+            internal static void AddLightingVariantsControlToPass(ref PassDescriptor pass, UniversalUnlitSubTarget unlitSubTarget)
+            {
+                if (unlitSubTarget.keepLightingVariants)
+                {
+                    pass.includes.Add(UnlitIncludes.LightingIncludes);
+                    pass.keywords.Add(UnlitKeywords.LightingVariants);
+                    pass.defines.Add(UnlitDefines.LightingDefine, 1);
+                }
+            }
+
+            internal static void AddDefaultDecalBlendingControlToPass(ref PassDescriptor pass, UniversalUnlitSubTarget unlitSubTarget)
+            {
+                if (unlitSubTarget.defaultDecalBlending)
+                {
+                    pass.defines.Add(UnlitDefines.DefaultDecalBlendingDefine, 1);
+                }
+            }
+
+            internal static void AddDefaultSSAOControlToPass(ref PassDescriptor pass, UniversalUnlitSubTarget unlitSubTarget)
+            {
+                if (unlitSubTarget.defaultSSAO)
+                {
+                    pass.defines.Add(UnlitDefines.DefaultSSAODefine, 1);
+                }
+            }
+
             public static PassDescriptor Forward(UniversalTarget target, KeywordCollection keywords)
             {
                 var result = new PassDescriptor
@@ -230,7 +326,7 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
                     pragmas = CorePragmas.Forward,
                     defines = new DefineCollection { CoreDefines.UseFragmentFog },
                     keywords = new KeywordCollection { keywords },
-                    includes = new IncludeCollection { UnlitIncludes.Unlit },
+                    includes = new IncludeCollection { UnlitIncludes.Forward },
 
                     // Custom Interpolator Support
                     customInterpolators = CoreCustomInterpDescriptors.Common
@@ -239,6 +335,13 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
                 CorePasses.AddTargetSurfaceControlsToPass(ref result, target);
                 CorePasses.AddAlphaToMaskControlToPass(ref result, target);
                 CorePasses.AddLODCrossFadeControlToPass(ref result, target);
+
+                if (target.activeSubTarget is UniversalUnlitSubTarget unlitSubTarget)
+                {
+                    UnlitPasses.AddLightingVariantsControlToPass(ref result, unlitSubTarget);
+                    UnlitPasses.AddDefaultDecalBlendingControlToPass(ref result, unlitSubTarget);
+                    UnlitPasses.AddDefaultSSAOControlToPass(ref result, unlitSubTarget);
+                }
 
                 return result;
             }
@@ -363,12 +466,47 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
         }
         #endregion
 
+        #region Defines
+        static class UnlitDefines
+        {
+            public static readonly KeywordDescriptor LightingDefine = new KeywordDescriptor()
+            {
+                displayName = "Keep Lighting Variants",
+                referenceName = "UNLIT_REALTIME_LIGHTING",
+                type = KeywordType.Boolean,
+                definition = KeywordDefinition.Predefined,
+                scope = KeywordScope.Local,
+                stages = KeywordShaderStage.Vertex | KeywordShaderStage.Fragment
+            };
+
+            public static readonly KeywordDescriptor DefaultDecalBlendingDefine = new KeywordDescriptor()
+            {
+                displayName = "Default Decal Blending",
+                referenceName = "UNLIT_DEFAULT_DECAL_BLENDING",
+                type = KeywordType.Boolean,
+                definition = KeywordDefinition.Predefined,
+                scope = KeywordScope.Local,
+                stages = KeywordShaderStage.Fragment
+            };
+
+            public static readonly KeywordDescriptor DefaultSSAODefine = new KeywordDescriptor()
+            {
+                displayName = "Default SSAO",
+                referenceName = "UNLIT_DEFAULT_SSAO",
+                type = KeywordType.Boolean,
+                definition = KeywordDefinition.Predefined,
+                scope = KeywordScope.Local,
+                stages = KeywordShaderStage.Fragment
+            };
+        }
+        #endregion
+
         #region Keywords
         static class UnlitKeywords
         {
             public static readonly KeywordCollection Forward = new KeywordCollection()
             {
-                // This contain lightmaps because without a proper custom lighting solution in Shadergraph,
+                // This contains lightmaps because without a proper custom lighting solution in Shadergraph,
                 // people start with the unlit then add lightmapping nodes to it.
                 // If we removed lightmaps from the unlit target this would ruin a lot of peoples days.
                 // META CHANGE START: Added LightmapShadowMixing for proper shadow mixing with lightmaps
@@ -377,7 +515,7 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
                 CoreKeywordDescriptors.StaticLightmap,
                 CoreKeywordDescriptors.DirectionalLightmapCombined,
                 CoreKeywordDescriptors.UseLegacyLightmaps,
-                CoreKeywordDescriptors.SampleGI,
+                CoreKeywordDescriptors.LightmapBicubicSampling,
                 CoreKeywordDescriptors.DBuffer,
                 CoreKeywordDescriptors.DebugDisplay,
                 CoreKeywordDescriptors.ScreenSpaceAmbientOcclusion,
@@ -385,8 +523,28 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
 
             public static readonly KeywordCollection GBuffer = new KeywordCollection
             {
-                { CoreKeywordDescriptors.DBuffer },
-                { CoreKeywordDescriptors.ScreenSpaceAmbientOcclusion },
+                CoreKeywordDescriptors.DBuffer,
+                CoreKeywordDescriptors.ScreenSpaceAmbientOcclusion,
+                CoreKeywordDescriptors.RenderPassEnabled,
+                CoreKeywordDescriptors.GBufferNormalsOct,
+                CoreKeywordDescriptors.ShadowsShadowmask
+            };
+
+            public static readonly KeywordCollection LightingVariants = new KeywordCollection()
+            {
+                { CoreKeywordDescriptors.MainLightShadows },
+                { CoreKeywordDescriptors.AdditionalLights },
+                { CoreKeywordDescriptors.AdditionalLightShadows },
+                { CoreKeywordDescriptors.ReflectionProbeBlending },
+                { CoreKeywordDescriptors.ReflectionProbeBoxProjection },
+                { CoreKeywordDescriptors.ReflectionProbeAtlas },
+                { CoreKeywordDescriptors.ReflectionProbeRotation },
+                { CoreKeywordDescriptors.ShadowsSoft },
+                { CoreKeywordDescriptors.LightmapShadowMixing },
+                { CoreKeywordDescriptors.ShadowsShadowmask },
+                { CoreKeywordDescriptors.LightLayers },
+                { CoreKeywordDescriptors.LightCookies },
+                { CoreKeywordDescriptors.ClusterLightLoop },
             };
         }
         #endregion
@@ -396,15 +554,18 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
         {
             const string kUnlitPass = "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/UnlitPass.hlsl";
             const string kUnlitGBufferPass = "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/UnlitGBufferPass.hlsl";
+            const string kLighting = "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl";
 
-            public static IncludeCollection Unlit = new IncludeCollection
+            public static IncludeCollection Forward = new IncludeCollection
             {
                 // Pre-graph
                 { CoreIncludes.DOTSPregraph },
+                { CoreIncludes.FogPregraph },
                 { CoreIncludes.WriteRenderLayersPregraph },
                 { CoreIncludes.CorePregraph },
                 { CoreIncludes.ShaderGraphPregraph },
                 { CoreIncludes.DBufferPregraph },
+                { CoreIncludes.WriteRenderLayersPregraph },
 
                 // Post-graph
                 { CoreIncludes.CorePostgraph },
@@ -418,10 +579,17 @@ namespace UnityEditor.Rendering.Universal.ShaderGraph
                 { CoreIncludes.CorePregraph },
                 { CoreIncludes.ShaderGraphPregraph },
                 { CoreIncludes.DBufferPregraph },
+                { CoreIncludes.WriteRenderLayersPregraph },
 
                 // Post-graph
                 { CoreIncludes.CorePostgraph },
                 { kUnlitGBufferPass, IncludeLocation.Postgraph },
+            };
+
+            public static IncludeCollection LightingIncludes = new IncludeCollection
+            {
+                // Pre-graph
+                { kLighting, IncludeLocation.Pregraph },
             };
         }
         #endregion

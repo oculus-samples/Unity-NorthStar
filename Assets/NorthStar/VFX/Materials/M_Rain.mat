@@ -103,7 +103,7 @@ Material:
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 1
-    - _DstBlendAlpha: 0
+    - _DstBlendAlpha: 1
     - _EnvironmentReflections: 1
     - _FadeOffset: 50
     - _GlossMapScale: 0
@@ -134,6 +134,7 @@ Material:
     - _Surface: 1
     - _UseSoftParticle: 0
     - _WorkflowMode: 1
+    - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZWrite: 0
     - _ZWriteControl: 0

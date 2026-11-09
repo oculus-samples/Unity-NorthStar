@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ShaderData_Quest2
   m_EditorClassIdentifier: 
   Shaders:
-  - Name: Interaction/OculusHandCursor
-    Pass: 'Interaction/OculusHandCursor: <Unnamed Pass 0>'
+  - Name: Hidden/Interaction/Deprecated/OculusHandCursor
+    Pass: 'Hidden/Interaction/Deprecated/OculusHandCursor: <Unnamed Pass 0>'
     PassType: 0
     Keywords:
     - STEREO_MULTIVIEW_ON

@@ -84,5 +84,11 @@ crashlytics-build.properties
 
 keystore-passwords.txt
 ProjectSettings/Packages/com.unity.probuilder/Settings.json
+# Unity Pipeline package settings: defaults plus Editor session state that the package rewrites
+ProjectSettings/Packages/com.unity.pipeline/
 *.blend1
 *.blend1.meta
+
+# Meta XR SDK dev agent settings (local)
+/Assets/Resources/DevAgentSettings.asset
+/Assets/Resources/DevAgentSettings.asset.meta

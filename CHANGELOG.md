@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/23/2026
+### Update
+* Update to Unity 6000.3.13f1 and URP 17.3.0 (the Meta modifications are ported to the embedded URP package).
+* Update to Meta XR SDKs v207 (Core, Interaction) and Meta XR Audio SDK 85.
+* Migrate hands to the OpenXR hand skeleton (Interaction SDK hand poses, hand visuals and hand retargeting).
+* Update Meta Utilities Environment to 1.0.2, which fixes the sky reflections and the ocean fog on Unity 6000.3.
+* Remove the Meta XR Simulator package; use the standalone Meta XR Simulator app.
+* Add the Unity Pipeline package (Editor only), so the Unity CLI can drive the Editor.
+
 ## 01/23/2026
 ### Update
 Update to Unity 6 (6000.0.59f2)

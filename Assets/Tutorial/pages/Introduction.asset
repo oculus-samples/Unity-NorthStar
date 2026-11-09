@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Introduction
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Introduction
   m_hierarchyName: Introduction
   m_context: {fileID: 11400000, guid: 7df254ea3e7f1c04389ded60bacc434e, type: 2}
@@ -95,13 +95,14 @@ MonoBehaviour:
     Development:\n- <a href=\"./Documentation/MetaSdk.md\">Meta SDK Use</a>.\n- <a
     href=\"./Documentation/BuildInstructions.md\">Build Instructions</a>.\n\n\n#
     Dependencies\n\nThis project uses the following plugins and software:\n\n- <a
-    href=\"https://unity.com/download\">Unity</a> 6000.0.59f2 or newer.\n- <a href=\"https://developers.meta.com/horizon/downloads/package/unity-integration/\">Meta
+    href=\"https://unity.com/download\">Unity</a> 6000.3.13f1 or newer.\n- <a href=\"https://developers.meta.com/horizon/downloads/package/unity-integration/\">Meta
     Core XR SDK</a>.\n- <a href=\"https://github.com/oculus-samples/Unity-Movement\">Meta
     Movement SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/unity-isdk-interaction-sdk-overview/\">Meta
     Interaction SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/meta-xr-audio-sdk-unity-intro\">Meta
-    Audio SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-intro/\">Meta
-    XR Simulator</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/unity-asw/#how-to-enable-appsw-in-app\">Unity
-    Universal Render Pipeline (Meta ASW fork)</a>.\n- <a href=\"https://github.com/hecomi/uLipSync#upm\">uLipSync</a>.\n-
+    Audio SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started\">Meta
+    XR Simulator</a> (standalone app).\n- Unity Universal Render Pipeline 17.3 with
+    Meta modifications, embedded in this project (see <a href=\"./Documentation/URPModifications.md\">URP
+    Modifications</a>).\n- <a href=\"https://github.com/hecomi/uLipSync#upm\">uLipSync</a>.\n-
     <a href=\"https://github.com/naelstrof/UnityJigglePhysics#upm\">UnityJigglePhysics</a>.\n-
     <a href=\"https://github.com/vvrvvd/Unity-Spline-Editor#upm\">Unity Spline Editor</a>.\n\nTo
     test this project within Unity, you need:\n\n- <a href=\"https://www.meta.com/quest/setup/\">The

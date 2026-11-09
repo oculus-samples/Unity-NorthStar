@@ -70,6 +70,7 @@ Material:
     - _DirectionalLightFactor: 1
     - _DissolveRange: -0.5
     - _DstBlend: 10
+    - _DstBlendAlpha: 10
     - _OceanColorFadeHeight: 0.18
     - _OceanColorHeightFactor: 0.1
     - _OceanColorHeightOffset: -0
@@ -78,7 +79,9 @@ Material:
     - _SOFTPARTICLE: 1
     - _SoftParticleDistance: 4
     - _SrcBlend: 5
+    - _SrcBlendAlpha: 1
     - _Surface: 1
+    - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZWrite: 0
     - _ZWriteControl: 0

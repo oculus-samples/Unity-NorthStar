@@ -24,6 +24,9 @@ android {
     }
 
     compileSdkVersion 32
+    // Same build tools as Unity's unityLibrary (the only version in the Unity 6000.3 Android SDK);
+    // without it, the Android Gradle Plugin asks for its default build tools and the build fails.
+    buildToolsVersion "36.0.0"
     defaultConfig {
         targetSdk 33
         minSdk 32

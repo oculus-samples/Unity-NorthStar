@@ -985,6 +985,13 @@ namespace NorthStar
             var leftHandRotation = leftHandData.RootPose.Orientation.FromFlippedZQuatf();
             var rightHandPosition = rightHandData.RootPose.Position.FromFlippedZVector3f();
             var rightHandRotation = rightHandData.RootPose.Orientation.FromFlippedZQuatf();
+            // With the OpenXR hand skeleton, the hand root pose uses the OpenXR wrist axes; the fixup and correction
+            // rotations below expect the OVR hand root axes.
+            if (OVRPlugin.HandSkeletonVersion == OVRHandSkeletonVersion.OpenXR)
+            {
+                leftHandRotation = SyntheticHandRetargetingProcessor.ToOVRRootRotation(leftHandRotation, Handedness.Left);
+                rightHandRotation = SyntheticHandRetargetingProcessor.ToOVRRootRotation(rightHandRotation, Handedness.Right);
+            }
             var leftCorrectionQuaternion =
                 retargetingLayer.GetCorrectionQuaternion(HumanBodyBones.LeftHand);
             var rightCorrectionQuaternion =

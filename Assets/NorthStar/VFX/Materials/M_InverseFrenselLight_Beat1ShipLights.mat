@@ -56,6 +56,7 @@ Material:
     - _Multiplier: 1.2
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _XRMotionVectorsPass: 1
     m_Colors:
     - _Color: {r: 0.6792453, g: 0.5035848, b: 0.31078678, a: 1}
     - _color: {r: 0.9056604, g: 0.63775253, b: 0.34603062, a: 1}

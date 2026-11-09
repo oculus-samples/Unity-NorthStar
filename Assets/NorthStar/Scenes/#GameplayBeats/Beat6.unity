@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 1
   m_FogColor: {r: 0.06787601, g: 0.18479556, b: 0.284, a: 1}
   m_FogMode: 2
@@ -42,8 +42,8 @@ RenderSettings:
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -66,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -486,6 +483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_SendPointerHoverToParent: 1
   _useInitialPressPositionForDrag: 1
+  _exclusiveMode: 0
 --- !u!114 &684000863 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3180653639521612022, guid: d6e4f1a48c6063a4192f4531783c0d35,
@@ -920,7 +918,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &791506793
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -934,6 +932,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -1099,7 +1098,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4527738134163087854, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 57545e7b41a0c6b4284b9616bc3f5d38, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 57545e7b41a0c6b4284b9616bc3f5d38, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 0.6
   m_Pitch: 1
@@ -1534,7 +1534,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2304314721039324026, guid: d6e4f1a48c6063a4192f4531783c0d35,
         type: 3}
-      propertyPath: m_visibilitySets.Array.data[0].Objects.Array.data[0]
+      propertyPath: 'm_visibilitySets.Array.data[0].Objects.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 2324182299558368317, guid: d6e4f1a48c6063a4192f4531783c0d35,
@@ -5634,7 +5634,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4527738134163087854, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 7d7d8571f7a03df488a3dbac9e2af20f, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 7d7d8571f7a03df488a3dbac9e2af20f, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -5973,7 +5974,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4527738134163087854, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 3f4b08867828e7749a8ed32582aef38b, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 3f4b08867828e7749a8ed32582aef38b, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -6407,6 +6409,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -6517,7 +6522,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4527738134163087854, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 57545e7b41a0c6b4284b9616bc3f5d38, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 57545e7b41a0c6b4284b9616bc3f5d38, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.3
   m_Pitch: 1
@@ -6628,7 +6634,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1864639371}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.07589628, y: -0.74554944, z: -0.09540606, w: 0.65520483}
+  m_LocalRotation: {x: -0.12112906, y: -0.9904829, z: -0.0137955025, w: -0.06388329}
   m_LocalPosition: {x: 0.0042, y: 0.2701, z: 0.1168}
   m_LocalScale: {x: 1.0422618, y: 1.0422618, z: 1.0422618}
   m_ConstrainProportionsScale: 0
@@ -6671,6 +6677,32 @@ MonoBehaviour:
     - {x: 0.0921297, y: 0.11049107, z: -0.049589843, w: 0.98835456}
     - {x: -0.068722434, y: 0.024791813, z: -0.37340245, w: 0.9247882}
     - {x: 0.0013800114, y: -0.04810194, z: -0.19307595, w: 0.9800031}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0200000002000000010000000100000001000000
+    _jointRotations:
+    - {x: -0.1185118, y: 0.4339256, z: -0.6621181, w: -0.5993858}
+    - {x: 0.18885265, y: 0.05320926, z: -0.08211647, w: 0.9771185}
+    - {x: 0.08127356, y: -0.05343028, z: 0.08016432, w: 0.9920251}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.10077766, y: -0.03731383, z: 0.033866398, w: 0.99363214}
+    - {x: 0.38115272, y: -0.003193467, z: -0.025860233, w: 0.9241449}
+    - {x: 0.1762895, y: 0.02272356, z: -0.017057832, w: 0.98392826}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.2182458, y: 0.040856525, z: -0.015948083, w: 0.9749079}
+    - {x: 0.30030966, y: 0.0007796325, z: -0.012655614, w: 0.9537575}
+    - {x: 0.12376096, y: -0.0048561604, z: -0.05541426, w: 0.99075174}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.10076543, y: 0.10374881, z: -0.05907079, w: 0.98772126}
+    - {x: 0.32625222, y: -0.008116303, z: -0.039898463, w: 0.94440556}
+    - {x: 0.19078268, y: -0.029651532, z: -0.013517328, w: 0.9810913}
+    - {x: 0.018311763, y: 0.14034295, z: -0.20703599, w: 0.9680418}
+    - {x: 0.049589843, y: 0.11049109, z: 0.0921297, w: 0.9883546}
+    - {x: 0.37340248, y: 0.02479179, z: -0.06872241, w: 0.92478824}
+    - {x: 0.19307598, y: -0.048101947, z: 0.0013800143, w: 0.9800031}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!114 &1958470998 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6853432678784054895, guid: d6e4f1a48c6063a4192f4531783c0d35,
@@ -7746,7 +7778,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1993690966}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.65520495, y: -0.09540624, z: 0.74554944, w: -0.07589637}
+  m_LocalRotation: {x: -0.12112922, y: 0.9904829, z: 0.013795569, w: -0.063883156}
   m_LocalPosition: {x: -0.004200115, y: 0.27010024, z: 0.11680041}
   m_LocalScale: {x: 1.0422615, y: 1.0422615, z: 1.0422615}
   m_ConstrainProportionsScale: 0
@@ -7789,6 +7821,32 @@ MonoBehaviour:
     - {x: 0.0921297, y: 0.11049107, z: -0.049589843, w: 0.98835456}
     - {x: -0.068722434, y: 0.024791813, z: -0.37340245, w: 0.9247882}
     - {x: 0.0013800114, y: -0.04810194, z: -0.19307595, w: 0.9800031}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0200000002000000010000000100000001000000
+    _jointRotations:
+    - {x: 0.118511744, y: 0.43392566, z: -0.662118, w: 0.5993858}
+    - {x: -0.18885265, y: 0.05320926, z: -0.08211647, w: -0.9771185}
+    - {x: 0.08127357, y: 0.053430323, z: -0.08016433, w: 0.99202514}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.10077766, y: 0.037313744, z: -0.033866398, w: 0.99363214}
+    - {x: 0.38115272, y: 0.003193467, z: 0.025860233, w: 0.9241449}
+    - {x: -0.1762895, y: 0.02272356, z: -0.017057832, w: -0.98392826}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.2182458, y: 0.040856525, z: -0.015948083, w: -0.9749079}
+    - {x: -0.30030966, y: 0.0007796325, z: -0.012655614, w: -0.9537575}
+    - {x: 0.123760976, y: 0.0048561604, z: 0.055414267, w: 0.99075174}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.10076543, y: 0.10374881, z: -0.05907079, w: -0.98772126}
+    - {x: 0.32625225, y: 0.008116346, z: 0.039898474, w: 0.9444056}
+    - {x: 0.19078268, y: 0.029651616, z: 0.013517338, w: 0.9810913}
+    - {x: -0.018311763, y: 0.14034295, z: -0.20703596, w: -0.9680417}
+    - {x: -0.049589843, y: 0.11049109, z: 0.0921297, w: -0.9883546}
+    - {x: -0.37340248, y: 0.02479179, z: -0.06872241, w: -0.92478824}
+    - {x: 0.19307598, y: 0.048101947, z: -0.0013800039, w: 0.9800031}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1 &2021007832
 GameObject:
   m_ObjectHideFlags: 0
@@ -7832,7 +7890,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 4527738134163087854, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 08df5184dfa976544a55094b006cdaa4, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 08df5184dfa976544a55094b006cdaa4, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -8101,6 +8160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_SerializedVersion: 0
   m_AgentTypeID: 0
   m_CollectObjects: 0
   m_Size: {x: 10, y: 10, z: 10}

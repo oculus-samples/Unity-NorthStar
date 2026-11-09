@@ -4,7 +4,7 @@
 
 Before building or installing the Unity project on your device, ensure the device is in [Developer Mode](https://developers.meta.com/horizon/documentation/native/android/mobile-device-setup/#enable-developer-mode). Optionally, set it up with the [Meta Quest Developer Hub](https://developers.meta.com/horizon/documentation/unity/ts-odh/).
 
-To build NorthStar, set the project to the Android platform via (File -> Build Settings).
+To build NorthStar, set the project to the Android platform via (File -> Build Profiles).
 
 ![](./Images/Build/Fig0.png)
 

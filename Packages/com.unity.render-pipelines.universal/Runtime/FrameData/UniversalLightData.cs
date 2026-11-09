@@ -50,12 +50,10 @@ namespace UnityEngine.Rendering.Universal
         /// </summary>
         public bool reflectionProbeBlending;
 
-        // META CHANGE START: Added Reflection Probe Atlas field for VR performance
         /// <summary>
-        /// True if reflection probe atlas is enabled for Forward Plus.
+        /// True if reflection probe atlas is enabled.
         /// </summary>
         public bool reflectionProbeAtlas;
-        // META CHANGE END
 
         /// <summary>
         /// True if light layers are enabled.
@@ -78,9 +76,6 @@ namespace UnityEngine.Rendering.Universal
             supportsMixedLighting = false;
             reflectionProbeBoxProjection = false;
             reflectionProbeBlending = false;
-            // META CHANGE START: Reset Reflection Probe Atlas for VR performance
-            reflectionProbeAtlas = false;
-            // META CHANGE END
             supportsLightLayers = false;
             supportsAdditionalLights = false;
         }

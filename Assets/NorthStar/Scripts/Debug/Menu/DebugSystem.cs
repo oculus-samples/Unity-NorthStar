@@ -286,7 +286,7 @@ namespace NorthStar
 
         public List<Category> Categories = new();
 
-        [SerializeField] public event Action OnNeedsRebuild;
+        public event Action OnNeedsRebuild;
 
         private Dictionary<string, DebugValueBase> m_propertyMap = new();
         private Dictionary<string, Category> m_categoryMap = new();

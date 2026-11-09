@@ -10,4 +10,4 @@ The North Star visual showcase utilizes several Meta SDKs:
 - [Body Tracking](https://developers.meta.com/horizon/documentation/unity/move-body-tracking)
 - [Ray Interaction](https://developers.meta.com/horizon/documentation/unity/unity-isdk-ray-interaction/)
 - [Gestures](https://developers.meta.com/horizon/documentation/unity/unity-isdk-hand-pose-detection/)
-- [Meta URP Fork](https://github.com/Oculus-VR/Unity-Graphics/tree/2022.3/14.0.10-oculus-app-spacewarp/Packages)
+- Universal Render Pipeline 17.3 with Meta modifications, embedded in this project (see [URP Modifications](./URPModifications.md))

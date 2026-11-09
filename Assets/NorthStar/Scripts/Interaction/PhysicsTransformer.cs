@@ -125,7 +125,9 @@ namespace NorthStar
             {
                 var pose = interactable.HandGrabPoses[0];
                 point = pose.transform.position;
-                rotation = Quaternion.Inverse(transform.rotation) * pose.transform.rotation;
+                // The physical hand follows HandWristPoint, which keeps the OVR hand root axes
+                var poseRotation = SyntheticHandRetargetingProcessor.ToOVRRootRotation(pose.transform.rotation, pose.HandPose.Handedness);
+                rotation = Quaternion.Inverse(transform.rotation) * poseRotation;
             }
             if (interactable.gameObject.TryGetComponent(out ExtraInteractionData data))
             {

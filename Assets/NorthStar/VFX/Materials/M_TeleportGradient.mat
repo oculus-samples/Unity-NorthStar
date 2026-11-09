@@ -55,13 +55,16 @@ Material:
     - _Cull: 2
     - _DepthDistance: 1
     - _DstBlend: 1
+    - _DstBlendAlpha: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _SrcBlend: 5
+    - _SrcBlendAlpha: 1
     - _Surface: 1
     - _USE_ALPHA_CHANNEL: 0
     - _USE_DEPTH_FADE: 1
     - _USE_VERTEX_COLOR: 1
+    - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZWrite: 0
     - _ZWriteControl: 0

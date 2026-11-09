@@ -30,3 +30,12 @@ We use ShadowImportanceVolumes to dynamically adjust the shadow map projection, 
 - [UniversalRenderer.cs](../Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderer.cs)
 - [ShadowUtils.cs](../Packages/com.unity.render-pipelines.universal/Runtime/ShadowUtils.cs)
 - [MainLightShadowCasterPass.cs](../Packages/com.unity.render-pipelines.universal/Runtime/Passes/MainLightShadowCasterPass.cs)
+
+**URP 17.3 (Unity 6000.3)**
+
+The embedded URP is version 17.3.0. Every modification is marked with a `META CHANGE` comment in the package source.
+
+- URP 17.3 includes its own Reflection Probe Atlas, so the project uses Unity's. When the atlas is disabled (as in the North Star URP assets), the cluster reflection probe loop is skipped and objects keep per-object reflection probes.
+- The project still renders in Compatibility Mode (Render Graph disabled), which URP 17.3 only keeps behind the `URP_COMPATIBILITY_MODE` scripting define.
+- The MSAA optimization in the post-processing pass is turned off on URP 17.3 (`EnablePostAA`), because with MSAA enabled the post-processed image was not the one presented.
+- The telescope's viewport renderer (`com.meta.utilities.viewport-renderer`) is given access to the URP internals it needs in Compatibility Mode.

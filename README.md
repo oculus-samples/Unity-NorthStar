@@ -26,7 +26,7 @@ git clone https://github.com/oculus-samples/Unity-NorthStar.git
 
 ## How to Run the Project in Unity
 
-1. Use Unity 6000.0.59f2 or newer.
+1. Use Unity 6000.3.13f1 or newer.
 2. Load the [Assets/NorthStar/Scenes/#GameplayBeats/Launch.unity](./Assets/NorthStar/Scenes/%23GameplayBeats/Launch.unity) scene.
 3. To test in the Editor, use Quest Link or Meta XR Simulator:
     <details>
@@ -42,9 +42,10 @@ git clone https://github.com/oculus-samples/Unity-NorthStar.git
     <details>
       <summary><b>Meta XR Simulator</b></summary>
 
-    - Select Meta -> Simulator -> Enable Simulator.
+    - Install the standalone [Meta XR Simulator](https://developers.meta.com/horizon/downloads/package/meta-xr-simulator-windows/) app.
+    - Activate it with the Meta XR Simulator icon next to the Play button, or select Window -> Meta -> Meta XR Simulator -> Activate.
     - Press Play.
-    - The simulator should open a new window ([Simulator Docs](https://developers.meta.com/horizon/documentation/unity/xrsim-intro/)).
+    - The simulator opens in its own window ([Simulator Docs](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started)).
     </details>
 
 # Showcase Features
@@ -137,13 +138,13 @@ More information is available in the [Documentation](./Documentation) section of
 
 This project uses the following plugins and software:
 
-- [Unity](https://unity.com/download) 6000.0.59f2 or newer.
+- [Unity](https://unity.com/download) 6000.3.13f1 or newer.
 - [Meta Core XR SDK](https://developers.meta.com/horizon/downloads/package/unity-integration/).
 - [Meta Movement SDK](https://github.com/oculus-samples/Unity-Movement).
 - [Meta Interaction SDK](https://developers.meta.com/horizon/documentation/unity/unity-isdk-interaction-sdk-overview/).
 - [Meta Audio SDK](https://developers.meta.com/horizon/documentation/unity/meta-xr-audio-sdk-unity-intro).
-- [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-intro/).
-- [Unity Universal Render Pipeline (Meta ASW fork)](https://developers.meta.com/horizon/documentation/unity/unity-asw/#how-to-enable-appsw-in-app).
+- [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started) (standalone app).
+- Unity Universal Render Pipeline 17.3 with Meta modifications, embedded in this project (see [URP Modifications](./Documentation/URPModifications.md)).
 - [uLipSync](https://github.com/hecomi/uLipSync#upm).
 - [UnityJigglePhysics](https://github.com/naelstrof/UnityJigglePhysics#upm).
 - [Unity Spline Editor](https://github.com/vvrvvd/Unity-Spline-Editor#upm).

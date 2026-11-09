@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Build Instructions
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Build Instructions
   m_hierarchyName: Build Instructions
   m_context: {fileID: 11400000, guid: 4ffcfe8f3e7e4214ca28ea7c194fc10b, type: 2}
@@ -30,7 +30,7 @@ MonoBehaviour:
 
 
     To
-    build NorthStar, set the project to the Android platform via (File -> Build Settings).
+    build NorthStar, set the project to the Android platform via (File -> Build Profiles).
 
 
     ![](./Images/Build/Fig0.png)

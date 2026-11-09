@@ -72,11 +72,39 @@ namespace NorthStar
         [NonSerialized] public HandVisual LeftHandVisual;
         [NonSerialized] public HandVisual RightHandVisual;
 
+        /// <summary>
+        /// Hand visual joints follow the OpenXR hand skeleton axes, while the retargeting correction quaternions expect
+        /// the OVR hand skeleton axes: rotate between the two conventions.
+        /// </summary>
+        public static Quaternion ToOVRJointRotation(Quaternion rotation, Handedness handedness)
+        {
+#if ISDK_OPENXR_HAND
+            return rotation * HandTranslationUtils.openXRHands[handedness].rotation *
+                Quaternion.Inverse(HandTranslationUtils.ovrHands[handedness].rotation);
+#else
+            return rotation;
+#endif
+        }
+
+        /// <summary>
+        /// Hand root poses and converted grab poses follow the OpenXR wrist axes, while the physical hands (HandWristPoint)
+        /// and the retargeting expect the OVR hand root axes: same offsets as the Interaction SDK HandGrabPose OVR offset.
+        /// </summary>
+        public static Quaternion ToOVRRootRotation(Quaternion rotation, Handedness handedness)
+        {
+#if ISDK_OPENXR_HAND
+            return rotation * (handedness == Handedness.Left ? Quaternion.Euler(0, 90, 180) : Quaternion.Euler(0, 90, 0));
+#else
+            return rotation;
+#endif
+        }
+
         private void RetargetHand(RetargetingLayer retargetingLayer, HandVisual hand, Tuple<HumanBodyBones, HandJointId>[] handBonePairs)
         {
             var left = hand == LeftHandVisual;
+            var handedness = left ? Handedness.Left : Handedness.Right;
             var animator = retargetingLayer.GetAnimatorTargetSkeleton();
-            var targetWrist = hand.GetTransformByHandJointId(HandJointId.HandStart);
+            var targetWrist = hand.GetTransformByHandJointId(HandJointId.HandWristRoot);
             var visualWrist = animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand);
 
             // Retarget finger bones to match synthetic hand visuals
@@ -88,7 +116,7 @@ namespace NorthStar
                 var t = animator.GetBoneTransform(pair.Item1);
 
                 t.position = pose.position - targetWrist.position + visualWrist.position;
-                t.rotation = pose.rotation * correctionQuaternion ?? Quaternion.identity;
+                t.rotation = ToOVRJointRotation(pose.rotation, handedness) * correctionQuaternion ?? Quaternion.identity;
             }
         }
 

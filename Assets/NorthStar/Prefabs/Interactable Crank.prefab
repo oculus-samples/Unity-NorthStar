@@ -59,6 +59,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -165,6 +168,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -266,13 +272,13 @@ ConfigurableJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 920491529452862242}
+  serializedVersion: 4
   m_ConnectedBody: {fileID: 2537633904815173204}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: -0.00000011175871, y: 0.23889999, z: -0.23899987}
-  serializedVersion: 3
   m_SecondaryAxis: {x: 0, y: 0, z: 1}
   m_XMotion: 0
   m_YMotion: 0
@@ -750,15 +756,17 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656b
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -891,7 +899,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3844542377387485102}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.5459004, y: 0.37288362, z: 0.4844291, w: 0.5729564}
+  m_LocalRotation: {x: 0.66880995, y: 0.728553, z: 0.1414728, w: 0.043466806}
   m_LocalPosition: {x: 0.0285, y: 0.023, z: 0.0994}
   m_LocalScale: {x: 1.0726097, y: 1.0726097, z: 1.0726097}
   m_ConstrainProportionsScale: 0
@@ -934,6 +942,32 @@ MonoBehaviour:
     - {x: -0.058205076, y: -0.08344627, z: 0.38358906, w: -0.91788256}
     - {x: -0.06378873, y: 0.028440408, z: -0.30635965, w: 0.94935024}
     - {x: -0.010854605, y: 0.046744015, z: 0.39442122, w: -0.9176759}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0200000002000000010000000100000001000000
+    _jointRotations:
+    - {x: 0.12698677, y: 0.52029693, z: -0.6163791, w: 0.5772716}
+    - {x: -0.22540723, y: 0.050433386, z: -0.08775954, w: -0.9689926}
+    - {x: 0.46677753, y: 0.01881975, z: -0.08953169, w: 0.8796299}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.42274484, y: 0.059316803, z: 0.007416371, w: -0.9042751}
+    - {x: 0.43694523, y: 0.0048272056, z: 0.025479732, w: 0.8991144}
+    - {x: -0.2549626, y: 0.020976614, z: -0.017157203, w: -0.9665712}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.5405959, y: 0.066032276, z: -0.047982693, w: -0.83731335}
+    - {x: -0.31817567, y: 0.00068960676, z: -0.012974255, w: -0.94794285}
+    - {x: 0.45180792, y: 0.02439169, z: 0.06463923, w: 0.88943607}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.44959456, y: 0.08920908, z: -0.09693433, w: -0.883465}
+    - {x: 0.48935315, y: 0.014773652, z: 0.03925996, w: 0.87107635}
+    - {x: 0.2681796, y: 0.029474515, z: 0.017062964, w: 0.9627668}
+    - {x: -0.018311827, y: 0.14034277, z: -0.2070359, w: -0.9680418}
+    - {x: -0.3835891, y: 0.08344626, z: 0.058205076, w: -0.9178826}
+    - {x: -0.30635965, y: 0.028440442, z: -0.06378874, w: -0.9493503}
+    - {x: 0.39442125, y: 0.04674402, z: -0.010854606, w: 0.917676}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1 &4619640484608433375
 GameObject:
   m_ObjectHideFlags: 0
@@ -959,7 +993,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4619640484608433375}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.34677103, y: 0.07349199, z: 0.9333986, w: -0.055820674}
+  m_LocalRotation: {x: 0.012495505, y: 0.9052166, z: -0.09143786, w: -0.41480827}
   m_LocalPosition: {x: 0.0705, y: 0.17, z: 0.0604}
   m_LocalScale: {x: 1.07261, y: 1.07261, z: 1.07261}
   m_ConstrainProportionsScale: 0
@@ -1002,6 +1036,32 @@ MonoBehaviour:
     - {x: 0.084869996, y: -0.009394691, z: -0.29144785, w: 0.95276785}
     - {x: -0.049062967, y: 0.03742856, z: -0.1203486, w: 0.9908119}
     - {x: 0.0009881584, y: -0.048969276, z: -0.07613909, w: 0.9958936}
+  _targetHandPose:
+    _handedness: 0
+    _fingersFreedom: 0200000002000000010000000100000000000000
+    _jointRotations:
+    - {x: 0.23075521, y: 0.3996133, z: -0.7087805, w: 0.53356504}
+    - {x: -0.1320645, y: 0.05859196, z: -0.08276043, w: -0.986041}
+    - {x: 0.23970823, y: 0.035748918, z: -0.10244628, w: 0.9647626}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.2867282, y: 0.08846156, z: 0.017382625, w: -0.9537607}
+    - {x: 0.3648313, y: 0.002666884, z: 0.026158284, w: 0.9307024}
+    - {x: -0.5139642, y: 0.0149615, z: -0.024980312, w: -0.8573174}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.2748927, y: 0.08218737, z: -0.027376413, w: -0.9575646}
+    - {x: -0.31808203, y: 0.0005190806, z: -0.012569434, w: -0.94797987}
+    - {x: 0.50960195, y: 0.026279531, z: 0.04778256, w: 0.85868055}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.2852398, y: 0.08722561, z: -0.07431841, w: -0.95158124}
+    - {x: 0.19425468, y: 0.0035862755, z: 0.037759524, w: 0.9802177}
+    - {x: 0.38694087, y: 0.031491537, z: 0.0029345378, w: 0.9215621}
+    - {x: -0.018311786, y: 0.1403427, z: -0.2070359, w: -0.9680418}
+    - {x: 0.29144782, y: 0.0093947435, z: -0.08486999, w: 0.9527682}
+    - {x: -0.120348625, y: 0.037428554, z: -0.04906297, w: -0.990812}
+    - {x: 0.076139115, y: 0.048969246, z: -0.0009881567, w: 0.9958936}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1 &4782420708518681538
 GameObject:
   m_ObjectHideFlags: 0
@@ -1194,6 +1254,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 6171089681731602832, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1454,7 +1515,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 6171089681731602832, guid: 03d4f07283ae4307b8c7a2ea7ad08068,
     type: 2}
-  m_audioClip: {fileID: 8300000, guid: 8f47f1bc102fbeb4baa48954a4284679, type: 3}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 8f47f1bc102fbeb4baa48954a4284679, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -1625,6 +1687,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1756,6 +1821,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1854,7 +1922,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5777399903468299548}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.055820532, y: 0.93339854, z: -0.07349211, w: -0.346771}
+  m_LocalRotation: {x: -0.012495691, y: 0.90521663, z: -0.09143785, w: 0.41480833}
   m_LocalPosition: {x: -0.07983476, y: 0.1717, z: 0.06806061}
   m_LocalScale: {x: 1.0726104, y: 1.0726104, z: 1.0726104}
   m_ConstrainProportionsScale: 0
@@ -1897,6 +1965,32 @@ MonoBehaviour:
     - {x: 0.084869996, y: -0.009394691, z: -0.29144785, w: 0.95276785}
     - {x: -0.049062967, y: 0.03742856, z: -0.1203486, w: 0.9908119}
     - {x: 0.0009881584, y: -0.048969276, z: -0.07613909, w: 0.9958936}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0200000002000000010000000100000000000000
+    _jointRotations:
+    - {x: 0.23075521, y: -0.3996133, z: 0.7087805, w: 0.53356504}
+    - {x: 0.1320645, y: 0.05859196, z: -0.08276043, w: 0.986041}
+    - {x: 0.2397082, y: -0.03574896, z: 0.10244628, w: 0.9647627}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.2867282, y: 0.08846156, z: 0.017382625, w: 0.9537607}
+    - {x: 0.26076725, y: 0.00021237799, z: -0.026293071, w: 0.96504366}
+    - {x: 0.12972082, y: 0.023677342, z: -0.016948298, w: 0.991123}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.2748927, y: 0.08218737, z: -0.027376413, w: 0.9575646}
+    - {x: 0.25353602, y: 0.0013640828, z: -0.0125060035, w: 0.9672442}
+    - {x: 0.50960195, y: -0.026279615, z: -0.04778254, w: 0.85868055}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.2852398, y: 0.08722561, z: -0.07431841, w: 0.95158124}
+    - {x: 0.19425468, y: -0.0035863598, z: -0.037759528, w: 0.9802177}
+    - {x: 0.1356419, y: -0.029663501, z: -0.010973091, w: 0.99025315}
+    - {x: 0.018311786, y: 0.1403427, z: -0.2070359, w: 0.9680418}
+    - {x: 0.2914478, y: -0.00939466, z: 0.08486997, w: 0.95276815}
+    - {x: 0.12034862, y: 0.037428554, z: -0.049062967, w: 0.9908119}
+    - {x: 0.076139115, y: -0.048969332, z: 0.0009881646, w: 0.9958936}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1 &6677556302246642977
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,13 +2060,13 @@ ConfigurableJoint:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6677556302246642977}
+  serializedVersion: 4
   m_ConnectedBody: {fileID: 780658556465979515}
   m_ConnectedArticulationBody: {fileID: 0}
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 0, y: 1, z: 0}
   m_AutoConfigureConnectedAnchor: 1
   m_ConnectedAnchor: {x: 0, y: 0.750001, z: 0}
-  serializedVersion: 3
   m_SecondaryAxis: {x: 1, y: 0, z: 0}
   m_XMotion: 0
   m_YMotion: 0
@@ -2135,6 +2229,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2329,7 +2426,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8612819986125681539}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5729566, y: -0.48442882, z: 0.372884, w: 0.5459002}
+  m_LocalRotation: {x: 0.6688103, y: -0.72855264, z: -0.1414727, w: 0.043466844}
   m_LocalPosition: {x: -0.028500037, y: 0.022999763, z: 0.0994}
   m_LocalScale: {x: 1.0726097, y: 1.0726097, z: 1.0726097}
   m_ConstrainProportionsScale: 0
@@ -2372,3 +2469,29 @@ MonoBehaviour:
     - {x: -0.058205076, y: -0.08344627, z: 0.38358906, w: -0.91788256}
     - {x: -0.06378873, y: 0.028440408, z: -0.30635965, w: 0.94935024}
     - {x: -0.010854605, y: 0.046744015, z: 0.39442122, w: -0.9176759}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0200000002000000010000000100000001000000
+    _jointRotations:
+    - {x: -0.12698682, y: 0.520297, z: -0.61637914, w: -0.5772716}
+    - {x: 0.22540723, y: 0.050433386, z: -0.08775954, w: 0.9689926}
+    - {x: 0.46677756, y: -0.018819707, z: 0.08953167, w: 0.87962997}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.42274484, y: 0.059316803, z: 0.007416371, w: 0.9042751}
+    - {x: 0.43694523, y: -0.004827163, z: -0.025479753, w: 0.8991143}
+    - {x: 0.2549626, y: 0.020976614, z: -0.017157203, w: 0.9665712}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.5405959, y: 0.066032276, z: -0.047982693, w: 0.83731335}
+    - {x: 0.31817567, y: 0.00068960676, z: -0.012974255, w: 0.94794285}
+    - {x: 0.45180792, y: -0.02439169, z: -0.06463923, w: 0.88943607}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.44959456, y: 0.08920908, z: -0.09693433, w: 0.883465}
+    - {x: 0.4893532, y: -0.014773609, z: -0.03925994, w: 0.8710764}
+    - {x: 0.26817957, y: -0.029474515, z: -0.017062953, w: 0.9627668}
+    - {x: 0.018311827, y: 0.14034277, z: -0.2070359, w: 0.9680418}
+    - {x: 0.3835891, y: 0.08344626, z: 0.058205076, w: 0.9178826}
+    - {x: 0.30635965, y: 0.028440442, z: -0.06378874, w: 0.9493503}
+    - {x: 0.39442128, y: -0.04674402, z: 0.010854626, w: 0.917676}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1

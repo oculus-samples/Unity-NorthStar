@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: URP Modifications
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: URP Modifications
   m_hierarchyName: URP Modifications
   m_context: {fileID: 11400000, guid: 9be0af5c5d3ad9f45a1a0843c4381d44, type: 2}
@@ -54,5 +54,16 @@ MonoBehaviour:
     data for accurate shadow importance volumes.\n\n### Relevant Files\n- [UniversalRenderPipeline.cs](../Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderPipeline.cs)\n-
     [UniversalRenderer.cs](../Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderer.cs)\n-
     [ShadowUtils.cs](../Packages/com.unity.render-pipelines.universal/Runtime/ShadowUtils.cs)\n-
-    [MainLightShadowCasterPass.cs](../Packages/com.unity.render-pipelines.universal/Runtime/Passes/MainLightShadowCasterPass.cs)\n"
+    [MainLightShadowCasterPass.cs](../Packages/com.unity.render-pipelines.universal/Runtime/Passes/MainLightShadowCasterPass.cs)\n\n**URP
+    17.3 (Unity 6000.3)**\n\nThe embedded URP is version 17.3.0. Every modification
+    is marked with a `META CHANGE` comment in the package source.\n\n- URP 17.3 includes
+    its own Reflection Probe Atlas, so the project uses Unity's. When the atlas is
+    disabled (as in the North Star URP assets), the cluster reflection probe loop
+    is skipped and objects keep per-object reflection probes.\n- The project still
+    renders in Compatibility Mode (Render Graph disabled), which URP 17.3 only keeps
+    behind the `URP_COMPATIBILITY_MODE` scripting define.\n- The MSAA optimization
+    in the post-processing pass is turned off on URP 17.3 (`EnablePostAA`), because
+    with MSAA enabled the post-processed image was not the one presented.\n- The
+    telescope's viewport renderer (`com.meta.utilities.viewport-renderer`) is given
+    access to the URP internals it needs in Compatibility Mode.\n"
   m_overrideMarkdownRoot: .\Documentation/

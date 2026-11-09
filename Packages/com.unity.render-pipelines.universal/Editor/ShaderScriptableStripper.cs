@@ -26,6 +26,8 @@ namespace UnityEditor.Rendering.Universal
             public bool stripSoftShadowQualityLevels { get; set; }
             public bool stripDebugDisplayShaders { get; set; }
             public bool stripScreenCoordOverrideVariants { get; set; }
+            public bool stripBicubicLightmapSamplingVariants { get; set; }
+            public bool stripReflectionProbeRotationVariants { get; set; }
             public bool stripUnusedVariants { get; set; }
             public bool stripUnusedPostProcessingVariants { get; set; }
             public bool stripUnusedXRVariants { get; set; }
@@ -40,6 +42,7 @@ namespace UnityEditor.Rendering.Universal
 
             public bool IsHDRDisplaySupportEnabled { get; set; }
             public bool IsHDRShaderVariantValid { get; set; }
+            public bool IsRenderCompatibilityMode { get; set; }
 
             public bool IsShaderFeatureEnabled(ShaderFeatures feature);
 
@@ -62,6 +65,8 @@ namespace UnityEditor.Rendering.Universal
             public bool strip2DPasses { get; set; }
             public bool stripDebugDisplayShaders { get; set; }
             public bool stripScreenCoordOverrideVariants { get; set; }
+            public bool stripBicubicLightmapSamplingVariants { get; set; }
+            public bool stripReflectionProbeRotationVariants { get; set; }
             public bool stripUnusedVariants { get; set; }
             public bool stripUnusedPostProcessingVariants { get; set; }
             public bool stripUnusedXRVariants { get; set; }
@@ -75,6 +80,7 @@ namespace UnityEditor.Rendering.Universal
             public PassIdentifier passIdentifier { get => passData.pass; set {} }
             public bool IsHDRDisplaySupportEnabled { get; set; }
             public bool IsHDRShaderVariantValid { get => HDROutputUtils.IsShaderVariantValid(variantData.shaderKeywordSet, PlayerSettings.allowHDRDisplaySupport); set { } }
+            public bool IsRenderCompatibilityMode { get; set; }
 
             public bool IsKeywordEnabled(LocalKeyword keyword)
             {
@@ -110,6 +116,7 @@ namespace UnityEditor.Rendering.Universal
         Shader m_TerrainLitAddPass = Shader.Find("Hidden/Universal Render Pipeline/Terrain/Lit (Add Pass)");
         Shader m_TerrainLitBasePass = Shader.Find("Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)");
         Shader m_StencilDeferred = Shader.Find("Hidden/Universal Render Pipeline/StencilDeferred");
+        Shader m_ClusterDeferred = Shader.Find("Hidden/Universal Render Pipeline/ClusterDeferred");
         Shader m_UberPostShader = Shader.Find("Hidden/Universal Render Pipeline/UberPost");
         Shader m_HDROutputBlitShader = Shader.Find("Hidden/Universal/BlitHDROverlay");
         Shader m_DataDrivenLensFlareShader = Shader.Find("Hidden/Universal Render Pipeline/LensFlareDataDriven");
@@ -124,6 +131,8 @@ namespace UnityEditor.Rendering.Universal
         public static readonly string kPassNameForwardLit = "ForwardLit";
         public static readonly string kPassNameDepthNormals = "DepthNormals";
         public static readonly string kPassNameXRMotionVectors = "XRMotionVectors";
+        public static readonly string kPassNameXRUberPost = "UberPostXR";
+        public static readonly string kPassNameXRFinalPost = "FinalPostXR";
 
         // Keywords
         LocalKeyword m_MainLightShadows;
@@ -134,9 +143,8 @@ namespace UnityEditor.Rendering.Universal
         LocalKeyword m_AdditionalLightShadows;
         LocalKeyword m_ReflectionProbeBlending;
         LocalKeyword m_ReflectionProbeBoxProjection;
-        // META CHANGE START: Added Reflection Probe Atlas keyword for VR performance
         LocalKeyword m_ReflectionProbeAtlas;
-        // META CHANGE END
+        LocalKeyword m_ReflectionProbeRotation;
         LocalKeyword m_CastingPunctualLightShadow;
         LocalKeyword m_SoftShadows;
         LocalKeyword m_SoftShadowsLow;
@@ -151,6 +159,7 @@ namespace UnityEditor.Rendering.Universal
         LocalKeyword m_AlphaTestOn;
         LocalKeyword m_GbufferNormalsOct;
         LocalKeyword m_ScreenSpaceOcclusion;
+        LocalKeyword m_ScreenSpaceIrradiance;
         LocalKeyword m_UseFastSRGBLinearConversion;
         LocalKeyword m_LightLayers;
         LocalKeyword m_DecalLayers;
@@ -163,7 +172,7 @@ namespace UnityEditor.Rendering.Universal
         LocalKeyword m_DecalNormalBlendLow;
         LocalKeyword m_DecalNormalBlendMedium;
         LocalKeyword m_DecalNormalBlendHigh;
-        LocalKeyword m_ForwardPlus;
+        LocalKeyword m_ClusterLightLoop;
         LocalKeyword m_FoveatedRenderingNonUniformRaster;
         LocalKeyword m_EditorVisualization;
         LocalKeyword m_LODFadeCrossFade;
@@ -179,12 +188,16 @@ namespace UnityEditor.Rendering.Universal
         LocalKeyword m_ToneMapNeutral;
         LocalKeyword m_FilmGrain;
         LocalKeyword m_ScreenCoordOverride;
+        LocalKeyword m_LightmapBicubicSampling;
         LocalKeyword m_ProbeVolumesL1;
         LocalKeyword m_ProbeVolumesL2;
         LocalKeyword m_EasuRcasAndHDRInput;
         LocalKeyword m_Gamma20AndHDRInput;
         LocalKeyword m_SHPerVertex;
         LocalKeyword m_SHMixed;
+        LocalKeyword m_Instancing;
+        LocalKeyword m_DotsInstancing;
+        LocalKeyword m_ProceduralInstancing;
 
         private LocalKeyword TryGetLocalKeyword(Shader shader, string name)
         {
@@ -201,9 +214,8 @@ namespace UnityEditor.Rendering.Universal
             m_AdditionalLightShadows = TryGetLocalKeyword(shader, ShaderKeywordStrings.AdditionalLightShadows);
             m_ReflectionProbeBlending = TryGetLocalKeyword(shader, ShaderKeywordStrings.ReflectionProbeBlending);
             m_ReflectionProbeBoxProjection = TryGetLocalKeyword(shader, ShaderKeywordStrings.ReflectionProbeBoxProjection);
-            // META CHANGE START: Added Reflection Probe Atlas keyword for VR performance
             m_ReflectionProbeAtlas = TryGetLocalKeyword(shader, ShaderKeywordStrings.ReflectionProbeAtlas);
-            // META CHANGE END
+            m_ReflectionProbeRotation = TryGetLocalKeyword(shader, ShaderKeywordStrings.ReflectionProbeRotation);
             m_CastingPunctualLightShadow = TryGetLocalKeyword(shader, ShaderKeywordStrings.CastingPunctualLightShadow);
             m_SoftShadows = TryGetLocalKeyword(shader, ShaderKeywordStrings.SoftShadows);
             m_SoftShadowsLow = TryGetLocalKeyword(shader, ShaderKeywordStrings.SoftShadowsLow);
@@ -218,6 +230,7 @@ namespace UnityEditor.Rendering.Universal
             m_AlphaTestOn = TryGetLocalKeyword(shader, ShaderKeywordStrings._ALPHATEST_ON);
             m_GbufferNormalsOct = TryGetLocalKeyword(shader, ShaderKeywordStrings._GBUFFER_NORMALS_OCT);
             m_ScreenSpaceOcclusion = TryGetLocalKeyword(shader, ShaderKeywordStrings.ScreenSpaceOcclusion);
+            m_ScreenSpaceIrradiance = TryGetLocalKeyword(shader, ShaderKeywordStrings.ScreenSpaceIrradiance);
             m_UseFastSRGBLinearConversion = TryGetLocalKeyword(shader, ShaderKeywordStrings.UseFastSRGBLinearConversion);
             m_LightLayers = TryGetLocalKeyword(shader, ShaderKeywordStrings.LightLayers);
             m_DecalLayers = TryGetLocalKeyword(shader, ShaderKeywordStrings.DecalLayers);
@@ -230,13 +243,14 @@ namespace UnityEditor.Rendering.Universal
             m_DecalNormalBlendLow = TryGetLocalKeyword(shader, ShaderKeywordStrings.DecalNormalBlendLow);
             m_DecalNormalBlendMedium = TryGetLocalKeyword(shader, ShaderKeywordStrings.DecalNormalBlendMedium);
             m_DecalNormalBlendHigh = TryGetLocalKeyword(shader, ShaderKeywordStrings.DecalNormalBlendHigh);
-            m_ForwardPlus = TryGetLocalKeyword(shader, ShaderKeywordStrings.ForwardPlus);
+            m_ClusterLightLoop = TryGetLocalKeyword(shader, ShaderKeywordStrings.ClusterLightLoop);
             m_FoveatedRenderingNonUniformRaster = TryGetLocalKeyword(shader, ShaderKeywordStrings.FoveatedRenderingNonUniformRaster);
             m_EditorVisualization = TryGetLocalKeyword(shader, ShaderKeywordStrings.EDITOR_VISUALIZATION);
             m_LODFadeCrossFade = TryGetLocalKeyword(shader, ShaderKeywordStrings.LOD_FADE_CROSSFADE);
             m_LightCookies = TryGetLocalKeyword(shader, ShaderKeywordStrings.LightCookies);
 
             m_ScreenCoordOverride = TryGetLocalKeyword(shader, ShaderKeywordStrings.SCREEN_COORD_OVERRIDE);
+            m_LightmapBicubicSampling = TryGetLocalKeyword(shader, ShaderKeywordStrings.LIGHTMAP_BICUBIC_SAMPLING);
             m_ProbeVolumesL1 = TryGetLocalKeyword(shader, ShaderKeywordStrings.ProbeVolumeL1);
             m_ProbeVolumesL2 = TryGetLocalKeyword(shader, ShaderKeywordStrings.ProbeVolumeL2);
             m_EasuRcasAndHDRInput = TryGetLocalKeyword(shader, ShaderKeywordStrings.EasuRcasAndHDRInput);
@@ -255,6 +269,10 @@ namespace UnityEditor.Rendering.Universal
             m_FilmGrain = TryGetLocalKeyword(shader, ShaderKeywordStrings.FilmGrain);
             m_SHPerVertex = TryGetLocalKeyword(shader, ShaderKeywordStrings.EVALUATE_SH_VERTEX);
             m_SHMixed = TryGetLocalKeyword(shader, ShaderKeywordStrings.EVALUATE_SH_MIXED);
+
+            m_Instancing = TryGetLocalKeyword(shader, "INSTANCING_ON");
+            m_DotsInstancing = TryGetLocalKeyword(shader, "DOTS_INSTANCING_ON");
+            m_ProceduralInstancing = TryGetLocalKeyword(shader, "PROCEDURAL_INSTANCING_ON");
         }
 
 
@@ -382,6 +400,41 @@ namespace UnityEditor.Rendering.Universal
             return strippingData.stripScreenCoordOverrideVariants && strippingData.IsKeywordEnabled(m_ScreenCoordOverride);
         }
 
+        internal bool StripUnusedFeatures_ScreenSpaceIrradiance(ref IShaderScriptableStrippingData strippingData)
+        {
+#if SURFACE_CACHE
+            if (strippingData.PassHasKeyword(m_ScreenSpaceIrradiance))
+            {
+                bool useScreenSpaceIrradiance = strippingData.IsShaderFeatureEnabled(ShaderFeatures.SurfaceCache);
+                return !strippingData.IsShaderFeatureEnabled(ShaderFeatures.SurfaceCache) && strippingData.IsKeywordEnabled(m_ScreenSpaceIrradiance);
+            }
+            return false;
+#else
+            return strippingData.IsKeywordEnabled(m_ScreenSpaceIrradiance);
+#endif
+        }
+
+        internal bool StripUnusedFeatures_BicubicLightmapSampling(ref IShaderScriptableStrippingData strippingData)
+        {
+            if (strippingData.PassHasKeyword(m_LightmapBicubicSampling))
+            {
+                bool useBicubic = !strippingData.stripBicubicLightmapSamplingVariants;
+                return useBicubic != strippingData.IsKeywordEnabled(m_LightmapBicubicSampling);
+            }
+
+            return false;
+        }
+
+        internal bool StripUnusedFeatures_ReflectionProbeRotation(ref IShaderScriptableStrippingData strippingData)
+        {
+            if (strippingData.PassHasKeyword(m_ReflectionProbeRotation))
+            {
+                bool useRotation = !strippingData.stripReflectionProbeRotationVariants;
+                return useRotation != strippingData.IsKeywordEnabled(m_ReflectionProbeRotation);
+            }
+            return false;
+        }
+
         internal bool StripUnusedFeatures_PunctualLightShadows(ref IShaderScriptableStrippingData strippingData)
         {
             // Shadow caster punctual light strip
@@ -418,12 +471,11 @@ namespace UnityEditor.Rendering.Universal
 
         internal bool StripUnusedFeatures_DeferredRendering(ref IShaderScriptableStrippingData strippingData)
         {
-            // TODO: Test against lightMode tag instead.
-            if (strippingData.passName == kPassNameGBuffer)
-            {
-                if (!strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredShading))
-                    return true;
-            }
+            bool hasDeferredRendererType = strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredShading) ||
+                                           strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredPlus);
+
+            if (strippingData.passName == kPassNameGBuffer && !hasDeferredRendererType)
+                return true;
 
             return false;
         }
@@ -529,17 +581,26 @@ namespace UnityEditor.Rendering.Universal
             if (stripTool.StripMultiCompile(m_ReflectionProbeBoxProjection, ShaderFeatures.ReflectionProbeBoxProjection))
                 return true;
 
-            // META CHANGE START: Added Reflection Probe Atlas stripping for VR performance
             if (stripTool.StripMultiCompile(m_ReflectionProbeAtlas, ShaderFeatures.ReflectionProbeAtlas))
                 return true;
-            // META CHANGE END
 
             return false;
         }
 
-        internal bool StripUnusedFeatures_ForwardPlus(ref ShaderStripTool<ShaderFeatures> stripTool)
+        internal bool StripUnusedFeatures_ClusterLightLoop(ref IShaderScriptableStrippingData strippingData)
         {
-            return stripTool.StripMultiCompile(m_ForwardPlus, ShaderFeatures.ForwardPlus);
+            // If neither Forward+ or Deferred+ is used, strip away cluster light loop variants.
+            if(!(strippingData.IsShaderFeatureEnabled(ShaderFeatures.ForwardPlus) || strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredPlus)))
+            {
+                return strippingData.IsKeywordEnabled(m_ClusterLightLoop);
+            }
+            else if (strippingData.stripUnusedVariants)
+            {
+                if (strippingData.PassHasKeyword(m_ClusterLightLoop) && !strippingData.IsKeywordEnabled(m_ClusterLightLoop))
+                    return true;
+            }
+
+            return false;
         }
 
         internal bool StripUnusedFeatures_SHAuto(ref IShaderScriptableStrippingData strippingData, ref ShaderStripTool<ShaderFeatures> stripTool)
@@ -565,9 +626,9 @@ namespace UnityEditor.Rendering.Universal
 
         internal bool StripUnusedFeatures_AdditionalLights(ref IShaderScriptableStrippingData strippingData, ref ShaderStripTool<ShaderFeatures> stripTool)
         {
-            // Forward Plus doesn't use Vertex or the Pixel Light variants.
+            // Forward+ and Deferred+ do not use Vertex or the Pixel Light variants.
             // It enables the Pixel keyword through a define.
-            if (strippingData.IsShaderFeatureEnabled(ShaderFeatures.ForwardPlus))
+            if (strippingData.IsShaderFeatureEnabled(ShaderFeatures.ForwardPlus) || strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredPlus))
             {
                 if (strippingData.IsShaderFeatureEnabled(ShaderFeatures.AdditionalLightsVertex))
                     return true;
@@ -742,6 +803,27 @@ namespace UnityEditor.Rendering.Universal
             return strippingData.stripUnusedXRVariants;
         }
 
+        internal bool StripUnusedFeatures_CrossFadeLod(ref IShaderScriptableStrippingData strippingData)
+        {
+            if (!strippingData.IsKeywordEnabled(m_LODFadeCrossFade))
+                return false; // don't strip if this isn't a cross-fade variation.
+
+            if (strippingData.IsShaderFeatureEnabled(ShaderFeatures.StencilLODCrossFade))
+            {
+                if (strippingData.IsKeywordEnabled(m_Instancing) || strippingData.IsKeywordEnabled(m_DotsInstancing)|| strippingData.IsKeywordEnabled(m_ProceduralInstancing))
+                    return false; // Currently we don't support stencil-based fade with GPU instancing.
+
+                // native render pass is not supported for now.
+                if (strippingData.IsRenderCompatibilityMode)
+                    return false;
+
+                // We can't strip the variations of the passes which may not have stencils.
+                // Stencil's availability in motion vector pass depends on platforms + graphics API.
+                return (strippingData.passType != PassType.ShadowCaster) && (strippingData.passType != PassType.MotionVectors);
+            }
+            else
+                return !strippingData.IsShaderFeatureEnabled(ShaderFeatures.LODCrossFade);
+        }
 
         internal bool StripUnusedFeatures(ref IShaderScriptableStrippingData strippingData)
         {
@@ -749,6 +831,15 @@ namespace UnityEditor.Rendering.Universal
                 return true;
 
             if (StripUnusedFeatures_ScreenCoordOverride(ref strippingData))
+                return true;
+
+            if (StripUnusedFeatures_ScreenSpaceIrradiance(ref strippingData))
+                return true;
+
+            if (StripUnusedFeatures_BicubicLightmapSampling(ref strippingData))
+                return true;
+
+            if (StripUnusedFeatures_ReflectionProbeRotation(ref strippingData))
                 return true;
 
             if (StripUnusedFeatures_MixedLighting(ref strippingData))
@@ -799,7 +890,7 @@ namespace UnityEditor.Rendering.Universal
             if (StripUnusedFeatures_ReflectionProbes(ref stripTool))
                 return true;
 
-            if (StripUnusedFeatures_ForwardPlus(ref stripTool))
+            if (StripUnusedFeatures_ClusterLightLoop(ref strippingData))
                 return true;
 
             if (StripUnusedFeatures_AdditionalLights(ref strippingData, ref stripTool))
@@ -826,7 +917,7 @@ namespace UnityEditor.Rendering.Universal
             if (StripUnusedFeatures_AccurateGbufferNormals(ref strippingData, ref stripTool))
                 return true;
 
-            if (stripTool.StripMultiCompileKeepOffVariant(m_LODFadeCrossFade, ShaderFeatures.LODCrossFade))
+            if (StripUnusedFeatures_CrossFadeLod(ref strippingData))
                 return true;
 
             if (StripUnusedFeatures_LightCookies(ref strippingData, ref stripTool))
@@ -915,15 +1006,16 @@ namespace UnityEditor.Rendering.Universal
 
         internal bool StripInvalidVariants_Shadows(ref IShaderScriptableStrippingData strippingData)
         {
-            // Strip Additional Shadow variants if it's not set to PerPixel and not F+/Deferred
+            // Strip Additional Shadow variants if it's not set to PerPixel and not F+/Deferred/D+
             bool areAdditionalShadowsEnabled = strippingData.IsKeywordEnabled(m_AdditionalLightShadows);
             bool hasShadowsOff = strippingData.IsShaderFeatureEnabled(ShaderFeatures.ShadowsKeepOffVariants);
             if (hasShadowsOff && areAdditionalShadowsEnabled)
             {
-                bool isPerPixel    = strippingData.IsKeywordEnabled(m_AdditionalLightsPixel);
-                bool isForwardPlus = strippingData.IsKeywordEnabled(m_ForwardPlus);
-                bool isDeferred    = strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredShading);
-                if (!isPerPixel && !isForwardPlus && !isDeferred)
+                bool isPerPixel     = strippingData.IsKeywordEnabled(m_AdditionalLightsPixel);
+                bool isForwardPlus  = strippingData.IsKeywordEnabled(m_ClusterLightLoop);
+                bool isDeferred     = strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredShading);
+                bool isDeferredPlus = strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredPlus);
+                if (!isPerPixel && !isForwardPlus && !isDeferred && !isDeferredPlus)
                     return true;
             }
 
@@ -974,7 +1066,11 @@ namespace UnityEditor.Rendering.Universal
             if (strippingData.passType == PassType.Meta)
             {
                 if (SupportedRenderingFeatures.active.enlighten == false
-                    || ((int)SupportedRenderingFeatures.active.lightmapBakeTypes | (int)LightmapBakeType.Realtime) == 0)
+                    || ((int)SupportedRenderingFeatures.active.lightmapBakeTypes | (int)LightmapBakeType.Realtime) == 0
+#if SURFACE_CACHE
+                    || !strippingData.IsShaderFeatureEnabled(ShaderFeatures.SurfaceCache)
+#endif
+                   )
                     return true;
             }
             return false;
@@ -1026,6 +1122,22 @@ namespace UnityEditor.Rendering.Universal
             return false;
         }
 
+        internal bool StripUnusedPass_XRUberPost(ref IShaderScriptableStrippingData strippingData)
+        {
+            // Strip XR UberPost Passes if there is no XR
+            if (strippingData.passName == kPassNameXRUberPost && strippingData.stripUnusedXRVariants)
+                return true;
+            return false;
+        }
+
+        internal bool StripUnusedPass_XRFinalPost(ref IShaderScriptableStrippingData strippingData)
+        {
+            // Strip XR FinalPost Passes if there is no XR
+            if (strippingData.passName == kPassNameXRFinalPost && strippingData.stripUnusedXRVariants)
+                return true;
+            return false;
+        }
+
         internal bool StripUnusedPass(ref IShaderScriptableStrippingData strippingData)
         {
             if (StripUnusedPass_2D(ref strippingData))
@@ -1043,6 +1155,11 @@ namespace UnityEditor.Rendering.Universal
             if (StripUnusedPass_XRMotionVectors(ref strippingData))
                 return true;
 
+            if (StripUnusedPass_XRUberPost(ref strippingData))
+                return true;
+
+            if (StripUnusedPass_XRFinalPost(ref strippingData))
+                return true;
             return false;
         }
 
@@ -1055,10 +1172,18 @@ namespace UnityEditor.Rendering.Universal
             if (!strippingData.stripUnusedVariants)
                 return false;
 
-            // Remove DeferredStencil if Deferred Rendering is not used
             if (strippingData.shader == m_StencilDeferred)
+            {
+                // Remove StencilDeferred if Deferred Rendering is not used
                 if (!strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredShading))
                     return true;
+            }
+            else if (strippingData.shader == m_ClusterDeferred)
+            {
+                // Remove ClusterDeferred if Deferred+ is not used
+                if (!strippingData.IsShaderFeatureEnabled(ShaderFeatures.DeferredPlus))
+                    return true;
+            }
 
             return false;
         }
@@ -1106,10 +1231,18 @@ namespace UnityEditor.Rendering.Universal
                 strip2DPasses = ShaderBuildPreprocessor.s_Strip2DPasses,
                 stripDebugDisplayShaders = ShaderBuildPreprocessor.s_StripDebugDisplayShaders,
                 stripScreenCoordOverrideVariants = ShaderBuildPreprocessor.s_StripScreenCoordOverrideVariants,
+                stripBicubicLightmapSamplingVariants = ShaderBuildPreprocessor.s_StripBicubicLightmapSamplingVariants,
+                stripReflectionProbeRotationVariants = ShaderBuildPreprocessor.s_StripReflectionProbeRotationVariants,
                 stripUnusedVariants = ShaderBuildPreprocessor.s_StripUnusedVariants,
                 stripUnusedPostProcessingVariants = ShaderBuildPreprocessor.s_StripUnusedPostProcessingVariants,
                 stripUnusedXRVariants = ShaderBuildPreprocessor.s_StripXRVariants,
                 IsHDRDisplaySupportEnabled = PlayerSettings.allowHDRDisplaySupport,
+                IsRenderCompatibilityMode =
+#if URP_COMPATIBILITY_MODE
+                    GraphicsSettings.TryGetRenderPipelineSettings<RenderGraphSettings>(out var renderGraphSettings) && renderGraphSettings.enableRenderCompatibilityMode,
+#else
+                    false,
+#endif
                 shader = shader,
                 passData = passData,
                 variantData = variantData

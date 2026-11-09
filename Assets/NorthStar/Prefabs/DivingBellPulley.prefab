@@ -59,6 +59,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -86,7 +89,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &5399239097773994573
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -100,6 +103,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -201,6 +205,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -228,7 +235,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &6620819976615940077
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -242,6 +249,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -305,6 +313,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -388,6 +399,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -471,6 +485,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -680,7 +697,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4819073564217299365}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5729566, y: -0.48442885, z: 0.3728839, w: 0.54590017}
+  m_LocalRotation: {x: 0.6688103, y: -0.7285527, z: -0.1414728, w: 0.043466784}
   m_LocalPosition: {x: -0.03650002, y: 0.17329991, z: 0.11499977}
   m_LocalScale: {x: 1.0726097, y: 1.0726097, z: 1.0726097}
   m_ConstrainProportionsScale: 0
@@ -723,6 +740,32 @@ MonoBehaviour:
     - {x: -0.072654635, y: -0.009001149, z: 0.14908054, w: -0.9861112}
     - {x: -0.0632907, y: 0.029532053, z: -0.2900056, w: 0.95447314}
     - {x: 0.00072862575, y: 0.047982343, z: 0.16167621, w: -0.98567647}
+  _targetHandPose:
+    _handedness: 1
+    _fingersFreedom: 0200000002000000010000000100000001000000
+    _jointRotations:
+    - {x: -0.18796472, y: 0.5753956, z: -0.60059816, w: -0.52237076}
+    - {x: 0.27441525, y: 0.045903064, z: -0.09021184, w: 0.9562694}
+    - {x: 0.1704155, y: -0.045702443, z: 0.07925508, w: 0.981116}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.24528186, y: 0.056866303, z: 0.018431008, w: 0.9676071}
+    - {x: 0.34917045, y: -0.0023741322, z: -0.025823997, w: 0.93670034}
+    - {x: 0.2549626, y: 0.020976614, z: -0.017157203, w: 0.9665712}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.2792403, y: 0.076977305, z: -0.02714921, w: 0.9567458}
+    - {x: 0.35206643, y: 0.00022245108, z: -0.01299064, w: 0.9358849}
+    - {x: 0.3002617, y: -0.013491924, z: -0.06775802, w: 0.95135164}
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.25696287, y: 0.10734352, z: -0.076366775, w: 0.9574005}
+    - {x: 0.3485956, y: -0.008517415, z: -0.041073803, w: 0.93633425}
+    - {x: 0.26817957, y: -0.029474515, z: -0.017062953, w: 0.9627668}
+    - {x: 0.018311827, y: 0.14034277, z: -0.2070359, w: 0.9680418}
+    - {x: 0.14908056, y: 0.009001092, z: 0.07265464, w: 0.9861113}
+    - {x: 0.29000562, y: 0.029532045, z: -0.063290715, w: 0.9544732}
+    - {x: 0.16167624, y: -0.04798238, z: -0.00072861894, w: 0.98567647}
+  _ghostProvider: {fileID: 0}
+  _handGhostProvider: {fileID: 11400000, guid: 9b9df4f150839de48af887d742aabf53, type: 2}
+  _ovrOffsetMode: 1
 --- !u!1 &5610555232176633437
 GameObject:
   m_ObjectHideFlags: 0
@@ -781,6 +824,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -864,6 +910,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1037,6 +1086,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1175,6 +1227,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1406,6 +1461,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1433,7 +1491,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &6862870834107475009
 Animator:
-  serializedVersion: 5
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1447,6 +1505,7 @@ Animator:
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
@@ -1510,6 +1569,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1593,6 +1655,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1741,6 +1806,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1824,6 +1892,9 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2136,6 +2207,266 @@ PrefabInstance:
         type: 3}
       propertyPath: _handPose._jointRotations.Array.data[16].z
       value: 0.16167621
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[0].w
+      value: 0.5223708
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[0].x
+      value: 0.18796472
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[0].y
+      value: 0.5753956
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[0].z
+      value: -0.60059816
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[1].w
+      value: -0.9562694
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[1].x
+      value: -0.27441525
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[1].y
+      value: 0.045903064
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[1].z
+      value: -0.09021184
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[2].w
+      value: 0.98111606
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[2].x
+      value: 0.17041554
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[2].y
+      value: 0.04570253
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[2].z
+      value: -0.0792551
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[4].w
+      value: -0.96760714
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[4].x
+      value: -0.24528189
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[4].y
+      value: 0.056866303
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[4].z
+      value: 0.018431008
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[5].w
+      value: 0.93670034
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[5].x
+      value: 0.34917048
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[5].y
+      value: 0.0023742164
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[5].z
+      value: 0.025824009
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[8].w
+      value: -0.9567458
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[8].x
+      value: -0.2792403
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[8].y
+      value: 0.076977305
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[8].z
+      value: -0.02714921
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[9].w
+      value: -0.9358849
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[9].x
+      value: -0.35206643
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[9].y
+      value: 0.00022245108
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[9].z
+      value: -0.01299064
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[10].w
+      value: 0.95135164
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[10].x
+      value: 0.30026174
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[10].y
+      value: 0.013491839
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[10].z
+      value: 0.06775804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[12].w
+      value: -0.9574005
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[12].x
+      value: -0.25696287
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[12].y
+      value: 0.10734352
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[12].z
+      value: -0.076366775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[13].w
+      value: 0.9363342
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[13].x
+      value: 0.34859553
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[13].y
+      value: 0.008517373
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[13].z
+      value: 0.041073803
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[16].w
+      value: -0.9861113
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[16].x
+      value: -0.14908056
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[16].y
+      value: 0.009001092
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[16].z
+      value: 0.07265464
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[17].w
+      value: -0.9544732
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[17].x
+      value: -0.29000562
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[17].y
+      value: 0.029532045
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[17].z
+      value: -0.063290715
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[18].w
+      value: 0.98567647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[18].x
+      value: 0.16167624
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[18].y
+      value: 0.04798238
+      objectReference: {fileID: 0}
+    - target: {fileID: 2299629863225412073, guid: b540ea97742d4f84794b2cc0e772dfac,
+        type: 3}
+      propertyPath: _targetHandPose._jointRotations.Array.data[18].z
+      value: 0.00072863477
       objectReference: {fileID: 0}
     - target: {fileID: 3237554302491130456, guid: b540ea97742d4f84794b2cc0e772dfac,
         type: 3}

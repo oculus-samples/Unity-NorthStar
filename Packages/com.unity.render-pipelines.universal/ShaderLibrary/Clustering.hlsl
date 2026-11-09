@@ -3,9 +3,13 @@
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Input.hlsl"
 
-#if USE_FORWARD_PLUS
+#if USE_CLUSTER_LIGHT_LOOP
 #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRendering.hlsl"
 
+// META CHANGE START: Only use the cluster reflection probe path when the Reflection Probe Atlas is enabled (VR performance)
+#define CLUSTER_HAS_REFLECTION_PROBES (!defined(_ENVIRONMENTREFLECTIONS_OFF) && defined(_REFLECTION_PROBE_ATLAS))
+// Original: #define CLUSTER_HAS_REFLECTION_PROBES !(defined(_ENVIRONMENTREFLECTIONS_OFF) || (defined(_REFLECTION_PROBE_ATLAS_KEYWORD_DECLARED) && !defined(_REFLECTION_PROBE_ATLAS)))
+// META CHANGE END
 
 // Debug switches for disabling parts of the algorithm. Not implemented for mobile.
 #define URP_FP_DISABLE_ZBINNING 0
@@ -76,21 +80,31 @@ ClusterIterator ClusterInit(float2 normalizedScreenSpaceUV, float3 positionWS, i
 #if !URP_FP_DISABLE_ZBINNING
     uint header = Select4(asuint(urp_ZBins[zBinHeaderIndex / 4]), zBinHeaderIndex % 4);
 #else
-    uint header = headerIndex == 0 ? ((URP_FP_PROBES_BEGIN - 1) << 16) : (((URP_FP_WORDS_PER_TILE * 32 - 1) << 16) | URP_FP_PROBES_BEGIN);
+    uint header;
+    if (headerIndex == 0)
+    {
+        // If URP_FP_PROBES_BEGIN is 0, set the header to an invalid header that skips iteration
+        header = (int(URP_FP_PROBES_BEGIN) - 1) < 0 ? 0x0000FFFFu : ((URP_FP_PROBES_BEGIN - 1) << 16);
+    }
+    else
+    {
+        header = (((URP_FP_WORDS_PER_TILE * 32 - 1) << 16) | URP_FP_PROBES_BEGIN);
+    }
 #endif
-// META CHANGE START: Added _REFLECTION_PROBE_ATLAS check to reduce shader complexity when atlas is not used
-#if MAX_LIGHTS_PER_TILE > 32 || (!defined(_ENVIRONMENTREFLECTIONS_OFF) && defined(_REFLECTION_PROBE_ATLAS))
-// Original: #if MAX_LIGHTS_PER_TILE > 32 || !defined(_ENVIRONMENTREFLECTIONS_OFF)
+#if MAX_LIGHTS_PER_TILE > 32 || CLUSTER_HAS_REFLECTION_PROBES
     state.entityIndexNextMax = header;
-// META CHANGE END
 #else
     uint tileWordIndex = state.tileWordsOffset;
     uint zBinWordIndex = state.zBinWordsOffset;
     if (URP_FP_WORDS_PER_TILE > 0)
     {
         state.tileMask =
+#if !URP_FP_DISABLE_TILING
             Select4(asuint(urp_Tiles[tileWordIndex / 4]), tileWordIndex % 4) &
+#endif
+#if !URP_FP_DISABLE_ZBINNING
             Select4(asuint(urp_ZBins[zBinWordIndex / 4]), zBinWordIndex % 4) &
+#endif
             (0xFFFFFFFFu << (header & 0x1F)) & (0xFFFFFFFFu >> (31 - (header >> 16)));
     }
 #endif
@@ -101,12 +115,9 @@ ClusterIterator ClusterInit(float2 normalizedScreenSpaceUV, float3 positionWS, i
 // internal
 bool ClusterNext(inout ClusterIterator it, out uint entityIndex)
 {
-// META CHANGE START: Added _REFLECTION_PROBE_ATLAS check to reduce shader complexity when atlas is not used
-#if MAX_LIGHTS_PER_TILE > 32 || (!defined(_ENVIRONMENTREFLECTIONS_OFF) && defined(_REFLECTION_PROBE_ATLAS))
-// Original: #if MAX_LIGHTS_PER_TILE > 32 || !defined(_ENVIRONMENTREFLECTIONS_OFF)
+#if MAX_LIGHTS_PER_TILE > 32 || CLUSTER_HAS_REFLECTION_PROBES
     uint maxIndex = it.entityIndexNextMax >> 16;
     [loop] while (it.tileMask == 0 && (it.entityIndexNextMax & 0xFFFF) <= maxIndex)
-// META CHANGE END
     {
         // Extract the lower 16 bits and shift by 5 to divide by 32.
         uint wordIndex = ((it.entityIndexNextMax & 0xFFFF) >> 5);
@@ -128,21 +139,18 @@ bool ClusterNext(inout ClusterIterator it, out uint entityIndex)
 #endif
     bool hasNext = it.tileMask != 0;
     uint bitIndex = FIRST_BIT_LOW(it.tileMask);
-    it.tileMask ^= (1 << bitIndex);
-// META CHANGE START: Added _REFLECTION_PROBE_ATLAS check to reduce shader complexity when atlas is not used
-#if MAX_LIGHTS_PER_TILE > 32 || (!defined(_ENVIRONMENTREFLECTIONS_OFF) && defined(_REFLECTION_PROBE_ATLAS))
-// Original: #if MAX_LIGHTS_PER_TILE > 32 || !defined(_ENVIRONMENTREFLECTIONS_OFF)
+    it.tileMask ^= (1u << bitIndex);
+#if MAX_LIGHTS_PER_TILE > 32 || CLUSTER_HAS_REFLECTION_PROBES
     // Subtract 32 because it stores the index of the _next_ word to fetch, but we want the current.
     // The upper 16 bits and bits representing values < 32 are masked out. The latter is due to the fact that it will be
     // included in what FIRST_BIT_LOW returns.
-    entityIndex = (((it.entityIndexNextMax - 32) & (0xFFFF & ~31))) + bitIndex;
-// META CHANGE END
+    entityIndex = (((it.entityIndexNextMax - 32) & (0xFFFFu & ~31))) + bitIndex;
 #else
     entityIndex = bitIndex;
 #endif
     return hasNext;
 }
 
-#endif
+#endif // USE_CLUSTER_LIGHT_LOOP
 
-#endif
+#endif // UNIVERSAL_CLUSTERING_INCLUDED
