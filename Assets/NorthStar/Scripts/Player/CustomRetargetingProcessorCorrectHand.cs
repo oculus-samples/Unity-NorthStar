@@ -1,10 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 using System;
 using System.Collections.Generic;
+using Meta.XR.Movement.Retargeting.IK;
 using Meta.XR.Samples;
 using Oculus.Interaction;
 using Oculus.Interaction.Input;
-using Oculus.Movement.AnimationRigging;
 using UnityEngine;
 using static OVRUnityHumanoidSkeletonRetargeter;
 
@@ -14,13 +14,19 @@ namespace NorthStar
     /// NOTE: This is a modified/repurposed version of the original RetargetingProcessorCorrectHand class that has added support for overriding hand rotation
     /// 
     /// Retargeting processor used to fix the arm via an IK algorithm so that the retargeted hand position matches
-    /// the tracked hand position.
+    /// the tracked hand position. Run by <see cref="RetargetingPostProcessor"/> after the Movement SDK CharacterRetargeter.
     /// </summary>
     [MetaCodeSample("NorthStar")]
     [CreateAssetMenu(fileName = "Correct Hand", menuName = "Data/Retargeting Processors/Correct Hand",
         order = 1)]
-    public sealed class CustomRetargetingProcessorCorrectHand : RetargetingProcessor
+    public sealed class CustomRetargetingProcessorCorrectHand : ScriptableObject
     {
+        /// <summary>
+        /// The weight of this processor.
+        /// </summary>
+        [Range(0.0f, 1.0f)]
+        public float Weight = 1.0f;
+
         /// <summary>
         /// Processor for blending and correcting a hand with IK.
         /// </summary>
@@ -201,17 +207,18 @@ namespace NorthStar
             private float[] _distanceToNextBoneEndEffectorLast;
             private Vector3 _originalHandPosition;
 
-            private Transform _cachedTransform;
-            private Transform _cachedHeadTransform;
+            private Vector3 _cachedBonePosition;
+            private Pose _cachedHeadPose;
+            private bool _hasCachedPoses;
             private Transform _ovrCameraRigHead;
             private float _cachedWeight;
 
-            public void SetupRetargetingProcessor(RetargetingLayer retargetingLayer,
+            public void SetupRetargetingProcessor(RetargetingPostProcessor postProcessor,
                 CustomRetargetingProcessorCorrectHand parentProcessor, Handedness handedness)
             {
                 // Skip the finger bones.
                 var armBones = new List<Transform>();
-                var animator = retargetingLayer.GetAnimatorTargetSkeleton();
+                var animator = postProcessor.GetAnimatorTargetSkeleton();
 
                 // We iterate from the jaw downward, as the first bone is the effector, which is the hand.
                 // Hand -> Lower Arm -> Upper Arm -> Shoulder.
@@ -223,10 +230,7 @@ namespace NorthStar
                         continue;
                     }
 
-                    if ((handedness == Handedness.Left &&
-                         BoneMappingsExtension.HumanBoneToAvatarBodyPartArray[(int)i] != AvatarMaskBodyPart.LeftArm) ||
-                        (handedness == Handedness.Right &&
-                         BoneMappingsExtension.HumanBoneToAvatarBodyPartArray[(int)i] != AvatarMaskBodyPart.RightArm))
+                    if (!IsArmBone(i, handedness))
                     {
                         continue;
                     }
@@ -278,9 +282,18 @@ namespace NorthStar
                     else if (parentProcessor.HeadViewType == HeadView.OVRCameraRig)
                     {
                         Debug.LogError($"OVRCameraRig is missing for " +
-                                       $"{retargetingLayer.gameObject.name}'s blend hand processor.");
+                                       $"{postProcessor.gameObject.name}'s blend hand processor.");
                     }
                 }
+            }
+
+            private static bool IsArmBone(HumanBodyBones humanBodyBone, Handedness handedness)
+            {
+                return handedness == Handedness.Left
+                    ? humanBodyBone is HumanBodyBones.LeftShoulder or HumanBodyBones.LeftUpperArm
+                        or HumanBodyBones.LeftLowerArm or HumanBodyBones.LeftHand
+                    : humanBodyBone is HumanBodyBones.RightShoulder or HumanBodyBones.RightUpperArm
+                        or HumanBodyBones.RightLowerArm or HumanBodyBones.RightHand;
             }
 
             private bool BonePassesChainTest(HumanBodyBones humanBodyBone)
@@ -308,27 +321,26 @@ namespace NorthStar
                 _originalHandPosition = _armBones[0].position;
             }
 
-            public void ProcessRetargetingLayer(RetargetingLayer retargetingLayer, Vector3 targetHandPosition,
+            public void ProcessRetargetingLayer(RetargetingPostProcessor postProcessor, Vector3 targetHandPosition,
                 CustomRetargetingProcessorCorrectHand parentProcessor)
             {
                 // Handle blend hand.
-                if (BonesAreValid(parentProcessor.IsFullBody, retargetingLayer))
+                // The blend hand weight can be used to reduce its effect.
+                if (BlendHandWeight > float.Epsilon &&
+                    TryComputeCurrentBlendWeight(postProcessor, parentProcessor, out var blendWeight))
                 {
-                    // The blend hand weight can be used to reduce its effect.
-                    if (BlendHandWeight > float.Epsilon)
-                    {
-                        HandIKWeight = ComputeCurrentBlendWeight(retargetingLayer, parentProcessor) * BlendHandWeight;
-                    }
+                    HandIKWeight = blendWeight * BlendHandWeight;
                 }
 
                 // Handle correct hand.
                 var handIKWeight = HandIKWeight * parentProcessor.Weight;
                 if (_useWorldHandPosition)
                 {
-                    var localScale = retargetingLayer.transform.localScale;
+                    var localScale = postProcessor.transform.localScale;
                     // Divide by absolute value of scale to avoid sign of scale.
                     localScale = new Vector3(Mathf.Abs(localScale.x), Mathf.Abs(localScale.y), Mathf.Abs(localScale.z));
-                    targetHandPosition = RiggingUtilities.DivideVector3(targetHandPosition, localScale);
+                    targetHandPosition = new Vector3(targetHandPosition.x / localScale.x,
+                        targetHandPosition.y / localScale.y, targetHandPosition.z / localScale.z);
                 }
 
                 if (_useCustomHandTargetPosition && _customHandTargetPosition.HasValue)
@@ -344,10 +356,10 @@ namespace NorthStar
                     var upperArm = _armBones[2];
                     var upperArmPos = upperArm.position;
                     var lowerArmPos = _armBones[1].position;
-                    var targetLowerArmPos =
-                        retargetingLayer.Bones[(int)_fullBodySecondBoneIdToTest].Transform.position;
+                    var targetLowerArmPos = postProcessor.TryGetSourceBonePose(
+                        (int)_fullBodySecondBoneIdToTest, out var lowerArmPose) ? lowerArmPose.position : lowerArmPos;
                     var rotationChange =
-                        AnimationUtilities.GetRotationChange(upperArmPos, lowerArmPos,
+                        IKUtilities.GetRotationChange(upperArmPos, lowerArmPos,
                             upperArmPos, targetLowerArmPos);
                     upperArm.rotation = Quaternion.Slerp(Quaternion.identity,
                         rotationChange, handIKWeight) * upperArm.rotation;
@@ -367,13 +379,13 @@ namespace NorthStar
                 {
                     if (parentProcessor.HandIKType == IKType.CCDIK)
                     {
-                        solvedIK = AnimationUtilities.SolveCCDIK(
+                        solvedIK = SolveCCDIK(
                             _armBones, targetPosition, parentProcessor.IKTolerance, parentProcessor.IKIterations);
                     }
                     else if (parentProcessor.HandIKType == IKType.FABRIK)
                     {
                         UpdateBoneDistances();
-                        solvedIK = AnimationUtilities.SolveFABRIK(
+                        solvedIK = IKUtilities.SolveFABRIK(
                             _armBonesEndEffectorLast,
                             _distanceToNextBoneEndEffectorLast,
                             targetPosition,
@@ -412,19 +424,19 @@ namespace NorthStar
 
             public void DrawGizmos(HeadView headView)
             {
-                if (_cachedTransform == null || _cachedHeadTransform == null)
+                if (!_hasCachedPoses)
                 {
                     return;
                 }
 
                 var viewVector = GetViewVector(headView);
-                var viewOriginToPointVector = GetViewOriginToPointVector(_cachedTransform.position);
+                var viewOriginToPointVector = GetViewOriginToPointVector(_cachedBonePosition);
 
                 Gizmos.color = new Color(_cachedWeight, _cachedWeight, _cachedWeight);
-                Gizmos.DrawRay(_cachedHeadTransform.position, viewOriginToPointVector);
+                Gizmos.DrawRay(_cachedHeadPose.position, viewOriginToPointVector);
 
                 Gizmos.color = headView == HeadView.BodyTracking ? Color.white : Color.blue;
-                Gizmos.DrawRay(_cachedHeadTransform.transform.position, 0.7f * viewVector);
+                Gizmos.DrawRay(_cachedHeadPose.position, 0.7f * viewVector);
             }
 
             /// <summary>
@@ -432,30 +444,42 @@ namespace NorthStar
             /// </summary>
             /// <param name="skeleton">The skeleton to check.</param>
             /// <param name="parentProcessor">The parent processor.</param>
-            /// <returns>The blend hand weight.</returns>
-            private float ComputeCurrentBlendWeight(RetargetingLayer skeleton,
-                CustomRetargetingProcessorCorrectHand parentProcessor)
+            /// <param name="weight">The blend hand weight.</param>
+            /// <returns>True if the tracked bones needed for the weight are available.</returns>
+            private bool TryComputeCurrentBlendWeight(RetargetingPostProcessor skeleton,
+                CustomRetargetingProcessorCorrectHand parentProcessor, out float weight)
             {
-                var bones = skeleton.Bones;
-                var boneToTest = bones[parentProcessor.IsFullBody ?
-                    (int)_fullBodyBoneIdToTest :
-                    (int)_boneIdToTest].Transform;
+                weight = 0.0f;
+                var boneIdToTest = parentProcessor.IsFullBody ? (int)_fullBodyBoneIdToTest : (int)_boneIdToTest;
                 var headBoneId = parentProcessor.IsFullBody ?
                     (int)OVRSkeleton.BoneId.FullBody_Head :
                     (int)OVRSkeleton.BoneId.Body_Head;
-                _cachedTransform = boneToTest;
+                if (!skeleton.TryGetSourceBonePose(boneIdToTest, out var bonePose))
+                {
+                    return false;
+                }
 
+                _cachedBonePosition = bonePose.position;
                 if (parentProcessor.HeadViewType == HeadView.BodyTracking)
                 {
-                    _cachedHeadTransform = bones[headBoneId].Transform;
+                    if (!skeleton.TryGetSourceBonePose(headBoneId, out _cachedHeadPose))
+                    {
+                        return false;
+                    }
                 }
                 else if (parentProcessor.HeadViewType == HeadView.OVRCameraRig)
                 {
-                    _cachedHeadTransform = _ovrCameraRigHead;
+                    if (_ovrCameraRigHead == null)
+                    {
+                        return false;
+                    }
+
+                    _cachedHeadPose = new Pose(_ovrCameraRigHead.position, _ovrCameraRigHead.rotation);
                 }
 
+                _hasCachedPoses = true;
                 var boneDistanceToViewVector =
-                    GetDistanceToViewVector(boneToTest.position, parentProcessor.HeadViewType);
+                    GetDistanceToViewVector(_cachedBonePosition, parentProcessor.HeadViewType);
 
                 _cachedWeight = 0.0f;
                 var lossyScale = skeleton.transform.lossyScale;
@@ -480,14 +504,8 @@ namespace NorthStar
                     }
                 }
 
-                return _cachedWeight;
-            }
-
-            private bool BonesAreValid(bool isFullBody, OVRSkeleton skeleton)
-            {
-                return isFullBody ?
-                    skeleton.Bones.Count >= (int)_fullBodyBoneIdToTest :
-                    skeleton.Bones.Count >= (int)_boneIdToTest;
+                weight = _cachedWeight;
+                return true;
             }
 
             /// <summary>
@@ -519,16 +537,52 @@ namespace NorthStar
                 if (headView == HeadView.BodyTracking)
                 {
                     // The local up is what points forward for the OVRSkeleton head.
-                    return _cachedHeadTransform.up;
+                    return _cachedHeadPose.up;
                 }
 
-                return _cachedHeadTransform.forward;
+                return _cachedHeadPose.forward;
             }
 
             private Vector3 GetViewOriginToPointVector(Vector3 point)
             {
-                var viewOrigin = _cachedHeadTransform.position;
+                var viewOrigin = _cachedHeadPose.position;
                 return point - viewOrigin;
+            }
+
+            /// <summary>
+            /// Cyclic Coordinate Descent IK on the arm transforms: rotates each bone so that the effector (the first
+            /// bone) reaches the target. Works on the transforms, so it takes the character's scale into account.
+            /// </summary>
+            /// <param name="bones">The bones in the chain, effector first.</param>
+            /// <param name="targetPosition">The target position.</param>
+            /// <param name="tolerance">The maximum squared distance between the effector and the target.</param>
+            /// <param name="maxIterations">The maximum number of iterations.</param>
+            /// <returns>True if the effector reached the target.</returns>
+            private static bool SolveCCDIK(Transform[] bones, Vector3 targetPosition, float tolerance, int maxIterations)
+            {
+                if (bones.Length < 2)
+                {
+                    Debug.LogError("Please run CCDIK on at least two joints.");
+                    return false;
+                }
+
+                var effector = bones[0];
+                for (var iteration = 0; iteration < maxIterations; iteration++)
+                {
+                    for (var i = 1; i < bones.Length; i++)
+                    {
+                        var bone = bones[i];
+                        var bonePosition = bone.position;
+                        bone.rotation = Quaternion.FromToRotation(effector.position - bonePosition,
+                            targetPosition - bonePosition) * bone.rotation;
+                        if ((effector.position - targetPosition).sqrMagnitude <= tolerance)
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                return false;
             }
 
             private void UpdateBoneDistances()
@@ -810,83 +864,39 @@ namespace NorthStar
         // Wrist fixup rotation value from OVRSkeleton.
         private readonly Quaternion _wristFixupRotation = new(0.0f, 1.0f, 0.0f, 0.0f);
 
-        /// <inheritdoc />
-        public override void CopyData(RetargetingProcessor source)
+        /// <summary>
+        /// Finds the arm bones of the retargeted character. Called once by <see cref="RetargetingPostProcessor"/>.
+        /// </summary>
+        public void SetupRetargetingProcessor(RetargetingPostProcessor postProcessor)
         {
-            base.CopyData(source);
-            var sourceCorrectHand = source as CustomRetargetingProcessorCorrectHand;
-            if (sourceCorrectHand == null)
-            {
-                Debug.LogError($"Failed to copy properties from {source.name} processor to {name} processor");
-                return;
-            }
-
-            _handIKType = sourceCorrectHand.HandIKType;
-            _ikTolerance = sourceCorrectHand.IKTolerance;
-            _ikIterations = sourceCorrectHand.IKIterations;
-            _maxHandStretch = sourceCorrectHand.MaxHandStretch;
-            _maxShoulderStretch = sourceCorrectHand.MaxShoulderStretch;
-
-            _minDistance = sourceCorrectHand.MinDistance;
-            _maxDistance = sourceCorrectHand.MaxDistance;
-            _blendCurve = sourceCorrectHand.BlendCurve;
-            _isFullBody = sourceCorrectHand.IsFullBody;
-
-            _leftHandProcessor = new HandProcessor();
-            _rightHandProcessor = new HandProcessor();
-
-            _leftHandProcessor.HandIKWeight = sourceCorrectHand.LeftHandProcessor.HandIKWeight;
-            _leftHandProcessor.BlendHandWeight = sourceCorrectHand.LeftHandProcessor.BlendHandWeight;
-            _leftHandProcessor.UseWorldHandPosition = sourceCorrectHand.LeftHandProcessor.UseWorldHandPosition;
-            _leftHandProcessor.UseCustomHandTargetPosition =
-                sourceCorrectHand.LeftHandProcessor.UseCustomHandTargetPosition;
-            _leftHandProcessor.UseSecondaryBoneId = sourceCorrectHand.LeftHandProcessor.UseSecondaryBoneId;
-            _leftHandProcessor.FullBodySecondBoneIdToTest =
-                sourceCorrectHand.LeftHandProcessor.FullBodySecondBoneIdToTest;
-            _leftHandProcessor.FullBodyBoneIdToTest = sourceCorrectHand.LeftHandProcessor.FullBodyBoneIdToTest;
-            _leftHandProcessor.BoneIdToTest = sourceCorrectHand.LeftHandProcessor.BoneIdToTest;
-            _leftHandProcessor.ArmChainBones = sourceCorrectHand.LeftHandProcessor.ArmChainBones;
-
-            _rightHandProcessor.HandIKWeight = sourceCorrectHand.RightHandProcessor.HandIKWeight;
-            _rightHandProcessor.BlendHandWeight = sourceCorrectHand.RightHandProcessor.BlendHandWeight;
-            _rightHandProcessor.UseWorldHandPosition = sourceCorrectHand.RightHandProcessor.UseWorldHandPosition;
-            _rightHandProcessor.UseCustomHandTargetPosition =
-                sourceCorrectHand.RightHandProcessor.UseCustomHandTargetPosition;
-            _rightHandProcessor.UseSecondaryBoneId = sourceCorrectHand.RightHandProcessor.UseSecondaryBoneId;
-            _rightHandProcessor.FullBodySecondBoneIdToTest =
-                sourceCorrectHand.RightHandProcessor.FullBodySecondBoneIdToTest;
-            _rightHandProcessor.FullBodyBoneIdToTest = sourceCorrectHand.RightHandProcessor.FullBodyBoneIdToTest;
-            _rightHandProcessor.BoneIdToTest = sourceCorrectHand.RightHandProcessor.BoneIdToTest;
-            _rightHandProcessor.ArmChainBones = sourceCorrectHand.RightHandProcessor.ArmChainBones;
-        }
-
-        /// <inheritdoc />
-        public override void SetupRetargetingProcessor(RetargetingLayer retargetingLayer)
-        {
-            _leftHandProcessor.SetupRetargetingProcessor(retargetingLayer, this, Handedness.Left);
-            _rightHandProcessor.SetupRetargetingProcessor(retargetingLayer, this, Handedness.Right);
+            _leftHandProcessor.SetupRetargetingProcessor(postProcessor, this, Handedness.Left);
+            _rightHandProcessor.SetupRetargetingProcessor(postProcessor, this, Handedness.Right);
             if (_syncOvrControllersAndHandsSettings.SyncOption != SyncOvrOption.None)
             {
                 FindHandReferences();
             }
         }
 
-        /// <inheritdoc />
-        public override void PrepareRetargetingProcessor(RetargetingLayer retargetingLayer, IList<OVRBone> ovrBones)
+        /// <summary>
+        /// Caches the retargeted hand positions before processing.
+        /// </summary>
+        public void PrepareRetargetingProcessor()
         {
             _leftHandProcessor.PrepareRetargetingProcessor();
             _rightHandProcessor.PrepareRetargetingProcessor();
         }
 
-        /// <inheritdoc />
-        public override void ProcessRetargetingLayer(RetargetingLayer retargetingLayer, IList<OVRBone> ovrBones)
+        /// <summary>
+        /// Moves the retargeted arms so that the hands reach their targets. Runs after the retargeted pose is applied.
+        /// </summary>
+        public void ProcessRetargetingLayer(RetargetingPostProcessor postProcessor)
         {
             if (Weight < float.Epsilon)
             {
                 return;
             }
 
-            var isFullBody = retargetingLayer.GetSkeletonType() == OVRSkeleton.SkeletonType.FullBody;
+            var isFullBody = postProcessor.IsSourceFullBody;
             var leftHandWristIndex = isFullBody ?
                 (int)OVRSkeleton.BoneId.FullBody_LeftHandWrist :
                 (int)OVRSkeleton.BoneId.Body_LeftHandWrist;
@@ -894,15 +904,8 @@ namespace NorthStar
                 (int)OVRSkeleton.BoneId.FullBody_RightHandWrist :
                 (int)OVRSkeleton.BoneId.Body_RightHandWrist;
 
-            if (ovrBones.Count < leftHandWristIndex ||
-                ovrBones.Count < rightHandWristIndex)
-            {
-                return;
-            }
-
-            var leftTargetHand = ovrBones[leftHandWristIndex]?.Transform;
-            var rightTargetHand = ovrBones[rightHandWristIndex]?.Transform;
-            if (leftTargetHand == null || rightTargetHand == null)
+            if (!postProcessor.TryGetSourceBonePose(leftHandWristIndex, out var leftTargetHand) ||
+                !postProcessor.TryGetSourceBonePose(rightHandWristIndex, out var rightTargetHand))
             {
                 return;
             }
@@ -919,7 +922,7 @@ namespace NorthStar
                 var rightTargetRotation = rightTargetHand.rotation;
 
                 FindHandReferences();
-                UpdateTargetHandData(retargetingLayer,
+                UpdateTargetHandData(postProcessor,
                     ref leftTargetPosition, ref rightTargetPosition,
                     ref leftTargetRotation, ref rightTargetRotation);
                 if (syncOption is SyncOvrOption.Rotations or SyncOvrOption.PositionsAndRotations)
@@ -934,12 +937,14 @@ namespace NorthStar
                 }
             }
 
-            _leftHandProcessor.ProcessRetargetingLayer(retargetingLayer, leftHandTargetPosition, this);
-            _rightHandProcessor.ProcessRetargetingLayer(retargetingLayer, rightHandTargetPosition, this);
+            _leftHandProcessor.ProcessRetargetingLayer(postProcessor, leftHandTargetPosition, this);
+            _rightHandProcessor.ProcessRetargetingLayer(postProcessor, rightHandTargetPosition, this);
         }
 
-        /// <inheritdoc />
-        public override void DrawGizmos()
+        /// <summary>
+        /// Draws the blend hand gizmos.
+        /// </summary>
+        public void DrawGizmos()
         {
             _leftHandProcessor.DrawGizmos(_headView);
             _rightHandProcessor.DrawGizmos(_headView);
@@ -970,7 +975,7 @@ namespace NorthStar
             _rightOvrHand = _cameraRig.rightHandAnchor.GetComponentInChildren<OVRHand>(true);
         }
 
-        private void UpdateTargetHandData(RetargetingLayer retargetingLayer,
+        private void UpdateTargetHandData(RetargetingPostProcessor postProcessor,
             ref Vector3 leftHandTargetPosition, ref Vector3 rightHandTargetPosition,
             ref Quaternion leftHandTargetRotation, ref Quaternion rightHandTargetRotation)
         {
@@ -993,9 +998,9 @@ namespace NorthStar
                 rightHandRotation = SyntheticHandRetargetingProcessor.ToOVRRootRotation(rightHandRotation, Handedness.Right);
             }
             var leftCorrectionQuaternion =
-                retargetingLayer.GetCorrectionQuaternion(HumanBodyBones.LeftHand);
+                postProcessor.GetCorrectionQuaternion(HumanBodyBones.LeftHand);
             var rightCorrectionQuaternion =
-                retargetingLayer.GetCorrectionQuaternion(HumanBodyBones.RightHand);
+                postProcessor.GetCorrectionQuaternion(HumanBodyBones.RightHand);
             if (leftCorrectionQuaternion == null || rightCorrectionQuaternion == null)
             {
                 return;

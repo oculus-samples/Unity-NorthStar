@@ -4,19 +4,25 @@ using System.Collections.Generic;
 using Meta.XR.Samples;
 using Oculus.Interaction;
 using Oculus.Interaction.Input;
-using Oculus.Movement.AnimationRigging;
 using UnityEngine;
 
 namespace NorthStar
 {
     /// <summary>
-    /// Performs some post-processing on elbow, wrist and finger joints to more closely match the player's hand tracking while also correcting twist bones and elbow orientation
+    /// Performs some post-processing on elbow, wrist and finger joints to more closely match the player's hand tracking while also correcting twist bones and elbow orientation.
+    /// Run by <see cref="RetargetingPostProcessor"/> after the Movement SDK CharacterRetargeter.
     /// </summary>
     [MetaCodeSample("NorthStar")]
     [CreateAssetMenu(fileName = "Synthetic Hand", menuName = "Data/Retargeting Processors/Synthetic Hand",
         order = 1)]
-    public class SyntheticHandRetargetingProcessor : RetargetingProcessor
+    public class SyntheticHandRetargetingProcessor : ScriptableObject
     {
+        /// <summary>
+        /// The weight of this processor.
+        /// </summary>
+        [Range(0.0f, 1.0f)]
+        public float Weight = 1.0f;
+
         public struct FingerBoneMapping
         {
             public HumanBodyBones HumanBone;
@@ -99,18 +105,18 @@ namespace NorthStar
 #endif
         }
 
-        private void RetargetHand(RetargetingLayer retargetingLayer, HandVisual hand, Tuple<HumanBodyBones, HandJointId>[] handBonePairs)
+        private void RetargetHand(RetargetingPostProcessor postProcessor, HandVisual hand, Tuple<HumanBodyBones, HandJointId>[] handBonePairs)
         {
             var left = hand == LeftHandVisual;
             var handedness = left ? Handedness.Left : Handedness.Right;
-            var animator = retargetingLayer.GetAnimatorTargetSkeleton();
+            var animator = postProcessor.GetAnimatorTargetSkeleton();
             var targetWrist = hand.GetTransformByHandJointId(HandJointId.HandWristRoot);
             var visualWrist = animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand);
 
             // Retarget finger bones to match synthetic hand visuals
             foreach (var pair in handBonePairs)
             {
-                var correctionQuaternion = retargetingLayer.GetCorrectionQuaternion(pair.Item1);
+                var correctionQuaternion = postProcessor.GetCorrectionQuaternion(pair.Item1);
 
                 var pose = hand.GetJointPose(pair.Item2, Space.World);
                 var t = animator.GetBoneTransform(pair.Item1);
@@ -120,14 +126,22 @@ namespace NorthStar
             }
         }
 
-        public override void ProcessRetargetingLayer(RetargetingLayer retargetingLayer, IList<OVRBone> ovrBones)
+        /// <summary>
+        /// Matches the retargeted fingers to the synthetic hand visuals. Runs after the retargeted pose is applied.
+        /// </summary>
+        public void ProcessRetargetingLayer(RetargetingPostProcessor postProcessor)
         {
+            if (Weight < float.Epsilon)
+            {
+                return;
+            }
+
             // Only retarget if a hand/controller is actually available/connected
             if (OVRInput.IsControllerConnected(OVRInput.Controller.LHand) || OVRInput.IsControllerConnected(OVRInput.Controller.LTouch))
-                RetargetHand(retargetingLayer, LeftHandVisual, m_leftHandBonePairs);
+                RetargetHand(postProcessor, LeftHandVisual, m_leftHandBonePairs);
 
             if (OVRInput.IsControllerConnected(OVRInput.Controller.RHand) || OVRInput.IsControllerConnected(OVRInput.Controller.RTouch))
-                RetargetHand(retargetingLayer, RightHandVisual, m_rightHandBonePairs);
+                RetargetHand(postProcessor, RightHandVisual, m_rightHandBonePairs);
         }
     }
 }

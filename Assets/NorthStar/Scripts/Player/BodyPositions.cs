@@ -3,7 +3,6 @@ using System;
 using System.Collections;
 using Meta.XR.Samples;
 using Oculus.Interaction.Input;
-using Oculus.Movement.AnimationRigging;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
@@ -108,8 +107,6 @@ namespace NorthStar
             m_body.enabled = false;
             yield return null;
             m_body.enabled = true;
-            yield return null;
-            FindFirstObjectByType<RetargetingAnimationConstraint>()?.RegenerateData();
         }
 
         private void OVRManager_HMDMounted()

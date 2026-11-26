@@ -24,20 +24,6 @@
       },
       "hash": "b98f3b30db516a08ceea11507eda0de291a2acbd"
     },
-    "com.meta.movement": {
-      "version": "https://github.com/oculus-samples/Unity-Movement.git#45d88649a95e3373945a4b253cd329407d7e33d3",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.meta.xr.sdk.core": "74.0.0",
-        "com.meta.xr.sdk.interaction": "74.0.0",
-        "com.meta.xr.sdk.interaction.ovr": "74.0.0",
-        "com.unity.textmeshpro": "3.0.6",
-        "com.unity.animation.rigging": "1.2.1",
-        "com.unity.burst": "1.4.1"
-      },
-      "hash": "45d88649a95e3373945a4b253cd329407d7e33d3"
-    },
     "com.meta.tutorial.framework": {
       "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.6",
       "depth": 0,
@@ -132,6 +118,17 @@
         "com.meta.xr.sdk.interaction": "207.0.1"
       },
       "url": "https://packages.unity.com"
+    },
+    "com.meta.xr.sdk.movement": {
+      "version": "https://github.com/oculus-samples/Unity-Movement.git#v209.0.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.burst": "1.8.18",
+        "com.unity.textmeshpro": "3.0.6",
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "98700efe2429175a8037ad778fb2c908a946e5fa"
     },
     "com.naelstrof.jigglephysics": {
       "version": "https://github.com/naelstrof/UnityJigglePhysics.git#upm",

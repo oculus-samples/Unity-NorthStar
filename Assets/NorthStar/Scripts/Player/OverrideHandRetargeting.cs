@@ -2,7 +2,6 @@
 using Meta.Utilities;
 using Meta.XR.Samples;
 using Oculus.Interaction;
-using Oculus.Movement.AnimationRigging;
 using UnityEngine;
 
 namespace NorthStar
@@ -11,7 +10,7 @@ namespace NorthStar
     /// Updates the retargeted hand positions to match the simulated physical hands
     /// </summary>
     [MetaCodeSample("NorthStar")]
-    [RequireComponent(typeof(OVRBody)), RequireComponent(typeof(RetargetingLayer))]
+    [RequireComponent(typeof(OVRBody)), RequireComponent(typeof(RetargetingPostProcessor))]
     public class OverrideHandRetargeting : MonoBehaviour
     {
         [SerializeField] private Transform m_geometry;
@@ -21,7 +20,7 @@ namespace NorthStar
         [SerializeField] private Transform m_leftHandInactiveTarget, m_rightHandInactiveTarget;
         [SerializeField] private float m_inactiveHandLerpSpeed = 1.0f;
 
-        [SerializeField, AutoSet] private RetargetingLayer m_layer;
+        [SerializeField, AutoSet] private RetargetingPostProcessor m_postProcessor;
         [SerializeField, AutoSet] private OVRBody m_body;
         private CustomRetargetingProcessorCorrectHand m_correctHandProcessor;
         private SyntheticHandRetargetingProcessor m_syntheticHandProcessor;
@@ -34,19 +33,13 @@ namespace NorthStar
             m_leftHandMaterialEditor = m_leftHand.GetComponentInChildren<MaterialPropertyBlockEditor>();
             m_rightHandMaterialEditor = m_rightHand.GetComponentInChildren<MaterialPropertyBlockEditor>();
 
-            // Search for a RetargetingProcessorCorrectHand
-            foreach (var processor in m_layer.RetargetingProcessors)
+            // The post processor's runtime copies of the hand processors
+            m_correctHandProcessor = m_postProcessor.CorrectHandProcessor;
+            m_syntheticHandProcessor = m_postProcessor.SyntheticHandProcessor;
+            if (m_syntheticHandProcessor != null)
             {
-                if (processor is CustomRetargetingProcessorCorrectHand)
-                {
-                    m_correctHandProcessor = processor as CustomRetargetingProcessorCorrectHand;
-                }
-                else if (processor is SyntheticHandRetargetingProcessor)
-                {
-                    m_syntheticHandProcessor = processor as SyntheticHandRetargetingProcessor;
-                    if (m_leftHand is not null) m_syntheticHandProcessor.LeftHandVisual = m_leftHand.GetComponentInChildren<HandVisual>();
-                    if (m_rightHand is not null) m_syntheticHandProcessor.RightHandVisual = m_rightHand.GetComponentInChildren<HandVisual>();
-                }
+                if (m_leftHand is not null) m_syntheticHandProcessor.LeftHandVisual = m_leftHand.GetComponentInChildren<HandVisual>();
+                if (m_rightHand is not null) m_syntheticHandProcessor.RightHandVisual = m_rightHand.GetComponentInChildren<HandVisual>();
             }
         }
 

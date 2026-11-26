@@ -1,8 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 using Meta.Utilities;
 using Meta.XR.Samples;
-using Oculus.Movement.AnimationRigging;
-using Oculus.Movement.Utils;
 using UnityEngine;
 
 namespace NorthStar
@@ -16,7 +14,6 @@ namespace NorthStar
         [SerializeField] private Animator m_animator;
         [SerializeField] private Transform m_cameraRig;
         [SerializeField] private float m_avatarHeight;
-        [SerializeField] private RestPoseObjectHumanoid m_restPose;
         [SerializeField, AutoSet(typeof(BodyPositions))] private BodyPositions m_bodyPositions;
 
         private void Start()
@@ -44,13 +41,6 @@ namespace NorthStar
 
                 var heightRatio = playerSettings.Height / 100.0f / m_avatarHeight;
                 m_animator.transform.localScale = Vector3.one * heightRatio;
-
-                var constraint = GetComponentInChildren<FullBodyDeformationConstraint>();
-                var constraintData = constraint.data;
-                constraintData.InitializeStartingScale();
-                constraintData.SetUpHipsAndHeadBones();
-                constraintData.SetUpAdjustments(m_restPose);
-                constraint.data = constraintData;
 
                 var heightDiff = m_avatarHeight * heightRatio - m_avatarHeight;
                 m_animator.transform.localPosition = new Vector3(0, -heightDiff, 0);

@@ -20836,7 +20836,6 @@ MonoBehaviour:
   m_animator: {fileID: 5264575488445043727}
   m_cameraRig: {fileID: 8946187032937619589}
   m_avatarHeight: 1.6779
-  m_restPose: {fileID: 11400000, guid: 0f999a13f709d074e9d0cc3f42bd945e, type: 2}
   m_bodyPositions: {fileID: 5938936367456158720}
 --- !u!114 &5938936367456158720
 MonoBehaviour:
