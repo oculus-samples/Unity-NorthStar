@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 11/26/2026
+### Update
+* Update the Meta XR Movement SDK from v74 to v209 (com.meta.xr.sdk.movement). The player character now uses the Movement SDK CharacterRetargeter, which replaced the Animation Rigging retargeting in v76; its retargeting config was made with the default retargeting setup. North Star's physical hands, elbow, twist and finger corrections and the custom leg IK for seated and standing play now run after the retargeter (RetargetingPostProcessor). See Full Body Tracking.
+
 ## 11/05/2026
 ### Update
 * Restore the Quest 2 render scale (1.0), the Quest 3 quality preset on Quest Pro, landscape orientation and late latching, which changed with the move to Unity OpenXR.

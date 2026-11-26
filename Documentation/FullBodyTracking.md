@@ -6,13 +6,16 @@ NorthStar supports full-body tracking using the [Meta Movement SDK](https://deve
 
 ## Meta Movement SDK Setup
 
-To set up body tracking, follow these steps:
-- Right-click the player rig GameObject.
-- Select the body tracking setup option.
+The player character (SK_PlayerCharacter in the PlayerModelWithBodyTrackingV2 prefab) uses the Movement SDK's CharacterRetargeter, with upper body tracking. It was set up with the default retargeting setup:
+- Right-click the character model (Assets/NorthStar/Meshes/Characters/SK_PlayerCharacter.fbx) in the Project window and select **Movement SDK > Body Tracking > Run Default Retargeting Setup**. This creates the retargeting config (SK_PlayerCharacter.json) next to the model.
+- Right-click the character in the prefab's Hierarchy and select **Movement SDK > Body Tracking > Add Character Retargeter**, which adds the CharacterRetargeter and a body tracking data provider.
+- Then adjust the components for North Star: replace the data provider's script with PlayerBodySourceDataProvider and set its **Provided Skeleton Type** to **Upper Body** (the setup sets Full Body), turn off the CharacterRetargeter's **Apply Root Scale** and **Apply Head Scale**, and add RetargetingPostProcessor with its references (retargeter, data provider, animator, leg rig, Correct Hand and Synthetic Hand processors, hips target).
 
-![](./Images/FullBodyTracking/Fig0.png)
+The player character is a child of the camera rig, so that it moves with the boat, and it's scaled to the player's height. The Movement SDK expects a character at the world origin, so the character uses PlayerBodySourceDataProvider, a MetaSourceDataProvider that gives the retargeter the tracked joints in the character's own space. The CharacterRetargeter's **Apply Root Scale** and **Apply Head Scale** are off, since PlayerCalibration scales the character.
 
-This process configures the RetargetingLayer component and the FullBodyDeformationConstraint, which work effectively out of the box.
+#### Relevant Files
+- [PlayerBodySourceDataProvider.cs](../Assets/NorthStar/Scripts/Player/PlayerBodySourceDataProvider.cs)
+- [RetargetingPostProcessor.cs](../Assets/NorthStar/Scripts/Player/RetargetingPostProcessor.cs)
 
 ## Calibration
 
@@ -33,16 +36,18 @@ The full-body tracking system does not support manual offsets, causing the playe
 
 ![](./Images/FullBodyTracking/Fig2.png)
 
-Initially, we used the built-in full-body tracking leg solution from the Movement SDK, which worked for standing play but not for seated play. We developed an alternative leg-IK solution using Unity's rigging package, providing similar functionality for foot placement, stepping, and crouching.
+Initially, we used the built-in full-body tracking leg solution from the Movement SDK, which worked for standing play but not for seated play. We developed an alternative leg-IK solution using two bone IK constraints from Unity's rigging package, providing similar functionality for foot placement, stepping, and crouching. The constraints are solved by RetargetingPostProcessor after the CharacterRetargeter has applied the retargeted pose.
 
 #### Relevant Files
 - [BodyPositions.cs](../Assets/NorthStar/Scripts/Player/BodyPositions.cs)
 
 ## Postprocessors
 
+RetargetingPostProcessor runs these processors (and the leg IK) every frame, after the CharacterRetargeter has applied the retargeted pose.
+
 **Physics Hands Retargeting**
 
-Using physically simulated hands required a RetargetingProcessor to retarget the hands with IK. The CustomRetargetingProcessorCorrectHand is a modified version of the original from Meta, supporting hand rotation and position overrides.
+Using physically simulated hands required a processor to retarget the hands with IK. The CustomRetargetingProcessorCorrectHand is a modified version of the original from Meta, supporting hand rotation and position overrides.
 
 #### Relevant Files
 - [CustomRetargetingProcessorCorrectHand.cs](../Assets/NorthStar/Scripts/Player/CustomRetargetingProcessorCorrectHand.cs)
