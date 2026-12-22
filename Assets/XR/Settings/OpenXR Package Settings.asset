@@ -1039,7 +1039,7 @@ MonoBehaviour:
     enabled: 1
   forceRemoveInternetPermission: 0
   m_symmetricProjection: 0
-  m_foveatedRenderingApi: 0
+  m_foveatedRenderingApi: 1
   systemSplashScreen: {fileID: 0}
   m_optimizeBufferDiscards: 1
   lateLatchingMode: 1

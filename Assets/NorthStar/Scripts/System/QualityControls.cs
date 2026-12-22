@@ -96,8 +96,8 @@ namespace NorthStar
             Shader.SetKeyword(GlobalKeyword.Create("_HIGHQUALITYSHADER"), preset.QualityIndex == 2);
             OVRPlugin.systemDisplayFrequency = (float)preset.TargetFramerate;
             OVRManager.SetSpaceWarp(preset.UseASW);
-            OVRPlugin.useDynamicFoveatedRendering = preset.UseDynamicFoveatedRendering;
-            OVRPlugin.foveatedRenderingLevel = preset.FoveatedRenderingLevel;
+            OVRManager.SetDynamicFoveatedRenderingEnabled(preset.UseDynamicFoveatedRendering);
+            OVRManager.SetFoveatedRenderingLevel((OVRManager.FoveatedRenderingLevel)preset.FoveatedRenderingLevel);
             OVRPlugin.suggestedCpuPerfLevel = preset.CPUPerformanceLevel;
             OVRPlugin.suggestedGpuPerfLevel = preset.GPUPerformanceLevel;
         }

@@ -25,8 +25,8 @@ namespace NorthStar
 
             OVRPlugin.systemDisplayFrequency = Framerate;
             OVRManager.SetSpaceWarp(UseAsw);
-            OVRPlugin.useDynamicFoveatedRendering = DynamicFoveatedRendering;
-            OVRPlugin.foveatedRenderingLevel = FoveatedRenderingLevel;
+            OVRManager.SetDynamicFoveatedRenderingEnabled(DynamicFoveatedRendering);
+            OVRManager.SetFoveatedRenderingLevel((OVRManager.FoveatedRenderingLevel)FoveatedRenderingLevel);
         }
         
         private void Start()
