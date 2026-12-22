@@ -25,11 +25,11 @@
       "hash": "b98f3b30db516a08ceea11507eda0de291a2acbd"
     },
     "com.meta.tutorial.framework": {
-      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.6",
+      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.7",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "85e9c82b403d2f0f0cdb2e454ae0ffd4c08de05b"
+      "hash": "bb8a79a76d17c3036d50ca2e040cb26292433223"
     },
     "com.meta.utilities": {
       "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.utilities",
@@ -85,7 +85,7 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.core": {
-      "version": "207.0.1",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -100,7 +100,7 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.interaction": {
-      "version": "207.0.1",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -110,17 +110,17 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.interaction.ovr": {
-      "version": "207.0.1",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.meta.xr.sdk.core": "207.0.1",
-        "com.meta.xr.sdk.interaction": "207.0.1"
+        "com.meta.xr.sdk.core": "210.0.0",
+        "com.meta.xr.sdk.interaction": "210.0.0"
       },
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.movement": {
-      "version": "https://github.com/oculus-samples/Unity-Movement.git#v209.0.0",
+      "version": "https://github.com/oculus-samples/Unity-Movement.git#v210.0.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -128,7 +128,7 @@
         "com.unity.textmeshpro": "3.0.6",
         "com.unity.ugui": "1.0.0"
       },
-      "hash": "98700efe2429175a8037ad778fb2c908a946e5fa"
+      "hash": "363a9f39e67d73a1464affbecbde7097f2688327"
     },
     "com.naelstrof.jigglephysics": {
       "version": "https://github.com/naelstrof/UnityJigglePhysics.git#upm",

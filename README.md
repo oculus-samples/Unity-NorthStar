@@ -140,10 +140,12 @@ More information is available in the [Documentation](./Documentation) section of
 This project uses the following plugins and software:
 
 - [Unity](https://unity.com/download) 6000.3.13f1 or newer.
-- [Meta Core XR SDK](https://developers.meta.com/horizon/downloads/package/unity-integration/).
-- [Meta Movement SDK](https://github.com/oculus-samples/Unity-Movement).
-- [Meta Interaction SDK](https://developers.meta.com/horizon/documentation/unity/unity-isdk-interaction-sdk-overview/).
-- [Meta Audio SDK](https://developers.meta.com/horizon/documentation/unity/meta-xr-audio-sdk-unity-intro).
+- [Meta XR SDK on the Unity Asset Store](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845)
+   - Meta XR Core SDK `210.0.0` (`com.meta.xr.sdk.core`)
+   - Meta XR Interaction SDK `210.0.0` (`com.meta.xr.sdk.interaction`)
+   - Meta XR Interaction SDK OVR Integration `210.0.0` (`com.meta.xr.sdk.interaction.ovr`)
+   - Meta XR Audio SDK `85.0.0` (`com.meta.xr.sdk.audio`)
+- [Meta Movement SDK](https://github.com/oculus-samples/Unity-Movement) `v210.0.0` (`com.meta.xr.sdk.movement`).
 - [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started) (standalone app).
 - Unity Universal Render Pipeline 17.3 with Meta modifications, embedded in this project (see [URP Modifications](./Documentation/URPModifications.md)).
 - [uLipSync](https://github.com/hecomi/uLipSync#upm).

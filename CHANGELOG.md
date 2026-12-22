@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 12/22/2026
+### Update
+* Update Meta XR Core, Interaction, Interaction OVR, and Movement to 210.0.0. Unity and the Audio SDK are unchanged.
+* Update the Meta Tutorial Framework to 1.0.7 and refresh the in-Editor Introduction and Dependencies content.
+
 ## 11/26/2026
 ### Update
 * Update the Meta XR Movement SDK from v74 to v209 (com.meta.xr.sdk.movement). The player character now uses the Movement SDK CharacterRetargeter, which replaced the Animation Rigging retargeting in v76; its retargeting config was made with the default retargeting setup. North Star's physical hands, elbow, twist and finger corrections and the custom leg IK for seated and standing play now run after the retargeter (RetargetingPostProcessor). See Full Body Tracking.

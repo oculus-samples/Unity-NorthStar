@@ -95,11 +95,12 @@ MonoBehaviour:
     Development:\n- <a href=\"./Documentation/MetaSdk.md\">Meta SDK Use</a>.\n- <a
     href=\"./Documentation/BuildInstructions.md\">Build Instructions</a>.\n\n\n#
     Dependencies\n\nThis project uses the following plugins and software:\n\n- <a
-    href=\"https://unity.com/download\">Unity</a> 6000.3.13f1 or newer.\n- <a href=\"https://developers.meta.com/horizon/downloads/package/unity-integration/\">Meta
-    Core XR SDK</a>.\n- <a href=\"https://github.com/oculus-samples/Unity-Movement\">Meta
-    Movement SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/unity-isdk-interaction-sdk-overview/\">Meta
-    Interaction SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/meta-xr-audio-sdk-unity-intro\">Meta
-    Audio SDK</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started\">Meta
+    href=\"https://unity.com/download\">Unity</a> 6000.3.13f1 or newer.\n- <a href=\"https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845\">Meta
+    XR SDK on the Unity Asset Store</a>\n   - Meta XR Core SDK `210.0.0` (`com.meta.xr.sdk.core`)\n  
+    - Meta XR Interaction SDK `210.0.0` (`com.meta.xr.sdk.interaction`)\n   - Meta
+    XR Interaction SDK OVR Integration `210.0.0` (`com.meta.xr.sdk.interaction.ovr`)\n  
+    - Meta XR Audio SDK `85.0.0` (`com.meta.xr.sdk.audio`)\n- <a href=\"https://github.com/oculus-samples/Unity-Movement\">Meta
+    Movement SDK</a> `v210.0.0` (`com.meta.xr.sdk.movement`).\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started\">Meta
     XR Simulator</a> (standalone app).\n- Unity Universal Render Pipeline 17.3 with
     Meta modifications, embedded in this project (see <a href=\"./Documentation/URPModifications.md\">URP
     Modifications</a>).\n- <a href=\"https://github.com/hecomi/uLipSync#upm\">uLipSync</a>.\n-

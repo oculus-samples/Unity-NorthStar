@@ -16,7 +16,7 @@ MonoBehaviour:
   m_priority: 1001
   m_tutorialConfig: {fileID: 11400000, guid: b356a0b1f496b4b4eb15067276f6d495, type: 2}
   m_showBanner: 1
-  m_markdownPath: ./ReadMe.md
+  m_markdownPath: ./README.md
   m_reduceTitleLevelBy1: 0
   m_pageConfigs:
   - SectionTitle: Header
